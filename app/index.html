@@ -42,13 +42,12 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-/* Desktop framing */
 .stage{
   display:flex;
   align-items:flex-start;
   justify-content:center;
   gap:36px;
-  max-width:1060px;
+  max-width:1080px;
   width:100%;
 }
 .phone-shell{
@@ -108,7 +107,6 @@ body{
 .app-scroll::-webkit-scrollbar{width:5px}
 .app-scroll::-webkit-scrollbar-thumb{background:#CFD9D3;border-radius:999px}
 
-/* Bottom nav */
 .tabs{
   height:74px;
   flex:none;
@@ -139,7 +137,6 @@ body{
 .tab-btn.active{color:var(--brand)}
 .tab-btn:hover{background:var(--screen)}
 
-/* Common UI */
 .apphead{
   display:flex;
   justify-content:space-between;
@@ -209,23 +206,19 @@ body{
 .chip.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 .chip.brand{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand-soft)}
 .chip.gold{background:var(--gold-soft);color:var(--gold-ink);border-color:#F0DC9A}
-.chip svg{width:13px;height:13px}
 
-/* Countdown */
+/* Countdown (calm, no ticking seconds) */
 .countdown{
   background:var(--ink);
   color:#FFFFFF;
   border-radius:18px;
   padding:15px 16px;
 }
-.cd-top{display:flex;justify-content:space-between;align-items:center}
+.cd-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cd-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.cd-badge{font-size:11px;font-weight:700;background:rgba(230,190,69,.2);color:var(--gold);padding:3px 9px;border-radius:999px}
-.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.cd-box{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 0;text-align:center}
-.cd-box b{display:block;font-size:24px;font-weight:850;color:var(--gold);line-height:1.05;font-variant-numeric:tabular-nums}
-.cd-box span{font-size:10.5px;color:rgba(255,255,255,.7);font-weight:600}
-.cd-meta{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.88);font-weight:600}
+.cd-badge{font-size:11px;font-weight:700;background:rgba(230,190,69,.2);color:var(--gold);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.cd-main{margin-top:8px;font-size:22px;font-weight:800;color:var(--gold);letter-spacing:-.015em}
+.cd-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.88);font-weight:600}
 .cd-meta svg{width:14px;height:14px;flex:none}
 
 /* Pitch */
@@ -254,13 +247,14 @@ body{
 .pl:hover .dot{transform:scale(1.08)}
 .pl .nm{
   font-size:10.5px;font-weight:700;color:#FFFFFF;
-  background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;white-space:nowrap;
+  background:rgba(0,0,0,.38);padding:2px 6px;border-radius:6px;white-space:nowrap;
 }
 .pl.empty .dot{background:transparent;border:2px dashed #FFFFFF;color:#FFFFFF;box-shadow:none}
 .pl.empty .nm{background:var(--gold);color:var(--gold-ink)}
 .pl.new .nm{background:var(--gold);color:var(--gold-ink)}
+.pl.pending .dot{background:rgba(255,255,255,.85);border:2px dashed var(--gold)}
+.pl.pending .nm{background:#FFFFFF;color:var(--ink)}
 
-/* Segmented control */
 .seg{
   display:grid;grid-template-columns:1fr 1fr;gap:4px;
   background:#E3EAE5;padding:4px;border-radius:12px;
@@ -272,7 +266,6 @@ body{
 }
 .seg button.active{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 3px rgba(14,26,20,.1)}
 
-/* Practice teams */
 .teams-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .team-box{background:#FFFFFF;border-radius:14px;padding:11px;border:1px solid var(--line)}
 .team-box.bibs{background:var(--warm);border-color:#F5DEC4}
@@ -302,28 +295,21 @@ body{
   font-size:26px;font-weight:900;font-stretch:86%;letter-spacing:.02em;
   border-top:2px solid rgba(58,44,5,.3);margin:0 26px;padding-top:8px;
 }
-.fcard .facts{
-  position:absolute;left:34px;right:26px;top:204px;
-  display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;
-  font-size:12px;font-weight:650;
+.fcard .human-fact{
+  position:absolute;left:24px;right:24px;top:200px;text-align:center;
+  font-size:11.5px;line-height:1.35;font-weight:650;
 }
-.fcard .facts b{font-weight:900;margin-right:3px}
-.no-rating-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  margin:0 auto;font-size:11.5px;font-weight:700;
-  color:var(--brand-ink);background:var(--brand-soft);
-  padding:5px 11px;border-radius:999px;
-}
+.fcard .human-fact b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:2px}
 
-/* Shoutout items */
+/* Chat & Shoutout items */
 .quote-card{
   background:#FFFFFF;border-radius:14px;padding:12px 13px;
   border:1px solid var(--line);border-left:4px solid var(--brand);
 }
 .quote-card .q-text{font-size:13.5px;line-height:1.4;color:var(--ink);font-weight:500}
 .quote-card .q-meta{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600;
 }
 .tag-pill{
   font-size:10.5px;font-weight:750;
@@ -331,7 +317,25 @@ body{
   padding:2px 8px;border-radius:999px;
 }
 
-/* Inputs */
+.thread-item{
+  background:#FFFFFF;border-radius:14px;padding:11px 13px;
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;
+}
+.thread-head{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.thread-head b{color:var(--ink);font-size:13px}
+.thread-head span{color:var(--faint)}
+.thread-body{font-size:13.5px;line-height:1.4;color:var(--ink)}
+.reply-list{
+  margin-top:4px;padding-left:10px;border-left:2px solid var(--line);
+  display:flex;flex-direction:column;gap:5px;
+}
+.reply-item{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.reply-item b{color:var(--ink)}
+.reply-link{
+  align-self:flex-start;border:0;background:none;padding:0;
+  font-family:inherit;font-size:11.5px;font-weight:700;color:var(--brand);cursor:pointer;
+}
+
 textarea, input[type="text"], select{
   width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);
   background:var(--screen);border:1.5px solid var(--line);
@@ -340,7 +344,6 @@ textarea, input[type="text"], select{
 }
 textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand);background:#FFFFFF}
 
-/* Toast */
 .toast{
   position:absolute;left:16px;right:16px;bottom:86px;
   background:var(--ink);color:#FFFFFF;
@@ -353,7 +356,6 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
 }
 .toast.show{opacity:1;transform:translateY(0)}
 
-/* Modal inside phone */
 .modal-backdrop{
   position:absolute;inset:0;background:rgba(14,26,20,.45);
   display:none;align-items:flex-end;z-index:35;
@@ -362,10 +364,11 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
 .modal-sheet{
   width:100%;background:#FFFFFF;border-radius:24px 24px 0 0;
   padding:18px 18px 24px;display:flex;flex-direction:column;gap:12px;
-  max-height:78%;overflow-y:auto;
+  max-height:80%;overflow-y:auto;
 }
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-/* Companion desktop guide panel */
+/* Desktop guide panel */
 .guide{
   flex:1;
   max-width:560px;
@@ -374,9 +377,7 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
   gap:16px;
   padding-top:8px;
 }
-.brand-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wordmark{
   display:flex;align-items:center;gap:10px;
   font-weight:900;font-size:20px;color:var(--brand);letter-spacing:.03em;
@@ -405,11 +406,11 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
 .sci-list li b{color:var(--ink)}
 .try-list{display:grid;gap:8px;margin-top:10px}
 .try-item{
-  display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);font-weight:600;
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink);font-weight:500;line-height:1.4;
 }
 .try-num{
   width:22px;height:22px;border-radius:50%;background:var(--brand);color:#FFFFFF;
-  display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none;
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none;margin-top:1px;
 }
 .guide-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .guide-links a, .guide-links button{
@@ -418,6 +419,8 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
   border:1px solid var(--line);background:#FFFFFF;color:var(--ink);
 }
 .guide-links a.primary{background:var(--brand);color:#FFFFFF;border-color:var(--brand)}
+
+.mobile-footer-links{display:none;gap:8px;margin-top:4px}
 
 @media (max-width: 880px){
   body{padding:0;background:var(--screen)}
@@ -428,12 +431,12 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
   }
   .phone-shell::before, .statusbar{display:none}
   .screen{border-radius:0}
+  .mobile-footer-links{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 <div class="stage">
-  <!-- INTERACTIVE PHONE PROTOTYPE -->
   <div class="phone-shell" aria-label="Benchwarmers interactive mobile prototype">
     <div class="screen">
       <div class="statusbar">
@@ -456,9 +459,9 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           Scout
         </button>
-        <button class="tab-btn" data-tab="shoutouts">
+        <button class="tab-btn" data-tab="chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Shoutouts
+          Chat
         </button>
         <button class="tab-btn" data-tab="card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>
@@ -474,7 +477,6 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
     </div>
   </div>
 
-  <!-- COMPANION SCIENCE & WALKTHROUGH PANEL (DESKTOP) -->
   <aside class="guide">
     <div class="brand-bar">
       <div class="wordmark"><span class="shield"></span>BENCHWARMERS</div>
@@ -484,205 +486,230 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
     <div class="guide-card" id="science-panel"></div>
 
     <div class="guide-card">
-      <span class="sci-badge">Interactive Walkthrough</span>
-      <h2>Things to try in the prototype</h2>
+      <span class="sci-badge">Walkthrough</span>
+      <h2>Things to try</h2>
       <div class="try-list">
-        <div class="try-item"><span class="try-num">1</span><span>Send a warm "Say Hi" welcome to Henrik (new player) on <b>Home</b> and join the Third Half.</span></div>
-        <div class="try-item"><span class="try-num">2</span><span>Open <b>Team → Practice</b> and tap <b>Shuffle teams</b> to mix players across friend cliques.</span></div>
-        <div class="try-item"><span class="try-num">3</span><span>Go to <b>Scout</b>, filter by availability, and invite a teammate to fill the open CB spot.</span></div>
-        <div class="try-item"><span class="try-num">4</span><span>Open <b>Shoutouts</b> to write a genuine post-match compliment (no MVP rankings or scores).</span></div>
-        <div class="try-item"><span class="try-num">5</span><span>View <b>My Card</b> to see a belonging-first player card — zero skill ratings, pure teammate notes.</span></div>
+        <div class="try-item"><span class="try-num">1</span><span>On <b>Home</b>, say hi to Henrik (newcomer) and check in for the Third Half.</span></div>
+        <div class="try-item"><span class="try-num">2</span><span>In <b>Team</b>, tap <b>Simulate drop-out</b>, then invite Lea from <b>Scout</b> (and simulate her accepting) — watch Home and Team stay synced.</span></div>
+        <div class="try-item"><span class="try-num">3</span><span>Switch to <b>Team → Practice</b> and tap <b>Shuffle teams</b> to split each position pair evenly.</span></div>
+        <div class="try-item"><span class="try-num">4</span><span>Open <b>Chat</b> to reply in Thursday’s match thread (no like counts) or send a post-match shoutout to your suggested teammate.</span></div>
+        <div class="try-item"><span class="try-num">5</span><span>Check <b>My Card</b> and edit <b>Why I play</b> — it updates on the pitch too.</span></div>
       </div>
+      <p style="margin-top:12px;font-size:12px;color:var(--faint)">All player names, notes, and messages in this demo are illustrative examples stored only in your browser.</p>
     </div>
 
     <div class="guide-links">
-      <a class="primary" href="../">Open Landing Page &amp; Waitlist</a>
+      <a class="primary" href="../">Open Landing Page</a>
       <button id="reset-demo" type="button">Reset Demo State</button>
     </div>
   </aside>
 </div>
 
 <script>
+// Escape HTML to keep user input safe
+function esc(str){
+  return String(str ?? '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+const CORE_SQUAD = [
+  {id:'amir', name:'Amir', pos:'ST', initials:'AM', bio:'Plays to clear his head after lectures.', brings:'The pump'},
+  {id:'sofie', name:'Sofie', pos:'LM', initials:'SO', bio:'Organizes the post-match coffee runs.', brings:'Extra coffee cups'},
+  {id:'jonas', name:'Jonas L.', pos:'CM', initials:'JL', bio:'Best hour of my week. Here for good passes, fresh air, and post-match coffee.', brings:'The spare bibs'},
+  {id:'erik', name:'Erik', pos:'RM', initials:'ER', bio:'Still thinks he is 19 on the wing.', brings:'Spare shin pads'},
+  {id:'mats', name:'Mats', pos:'CB', initials:'MA', bio:'First to help anyone up after a tackle.', brings:'The match ball'},
+  {id:'ida', name:'Ida', pos:'GK', initials:'ID', bio:'Unbeatable morale from the back.', brings:'Dry gloves'}
+];
+
+const SCOUT_PLAYERS = [
+  {
+    id:'henrik', initials:'HN', name:'Henrik N.', pos:'CB', distKm:1.2, thu:true,
+    avail:'Mon, Thu · 18–22',
+    bio:'New in Oslo this autumn. Miss casual 7-a-side with good people.',
+    note:'“Easygoing and always encourages teammates.”',
+    brings:'Good energy'
+  },
+  {
+    id:'lea', initials:'LA', name:'Lea A.', pos:'CB', distKm:2.0, thu:true,
+    avail:'Tue, Thu · after 17',
+    bio:'Plays for the fresh air and laughs. Happy to jump in on short notice.',
+    note:'“Brought a thermos of tea after a rainy Tuesday game.”',
+    brings:'Thermos of tea'
+  },
+  {
+    id:'ola', initials:'OK', name:'Ola K.', pos:'CM', distKm:2.4, thu:true,
+    avail:'Thu, Sat · all day',
+    bio:'Haven’t played since high school, looking for a friendly squad.',
+    note:'“Huge smile the whole match.”',
+    brings:'Orange slices'
+  },
+  {
+    id:'maja', initials:'MV', name:'Maja V.', pos:'GK', distKm:2.9, thu:false,
+    avail:'Wed, Sun · 19–21',
+    bio:'Actually enjoys playing keeper! Always up for post-match coffee.',
+    note:'“Kept everyone laughing from the goal line.”',
+    brings:'Backup tape'
+  },
+  {
+    id:'tarik', initials:'TM', name:'Tarik M.', pos:'ST', distKm:1.6, thu:true,
+    avail:'Thu, Fri · 18–21',
+    bio:'Student at BI Nydalen. Wants an excuse to get off screens.',
+    note:'“Passes instead of hogging the ball.”',
+    brings:'Bluetooth speaker'
+  }
+];
+
+function getPlayerById(id){
+  if(!id) return null;
+  const p = CORE_SQUAD.find(x => x.id === id) || SCOUT_PLAYERS.find(x => x.id === id);
+  if(!p) return null;
+  if(p.id === 'jonas') return {...p, bio: state.myBio};
+  return p;
+}
+
 const DEFAULT_STATE = {
   tab: 'home',
-  teamMode: 'match', // 'match' | 'practice'
-  welcomedHenrik: false,
-  welcomeMessage: '',
+  teamMode: 'match',
+  chatMode: 'thread', // 'thread' | 'shoutouts'
+  // Single source of truth for the 7th (CB) spot
+  cbSlot: { status: 'confirmed', playerId: 'henrik' }, // 'confirmed' | 'pending' | 'open'
+  welcomeNotes: {}, // keyed by playerId
   thirdHalfGoing: true,
-  thirdHalfList: ['Sofie', 'Mats', 'Henrik (new)', 'Ida'],
+  thirdHalfCore: ['Sofie', 'Mats', 'Ida'],
   openToJoinSelf: false,
   scoutFilterPos: 'ALL',
   scoutOnlyThu: true,
   invitedScoutIds: ['henrik'],
-  filledCbName: 'Henrik · new',
   shuffleCount: 0,
   practiceBibs: [
     {pos:'ST', name:'Amir'},
     {pos:'CB', name:'Mats'},
-    {pos:'RB', name:'Lea'},
     {pos:'CM', name:'Erik'},
+    {pos:'RB', name:'Lea'},
     {pos:'GK', name:'Ida'}
   ],
   practiceNoBibs: [
-    {pos:'LM', name:'Sofie'},
+    {pos:'ST', name:'Ola'},
     {pos:'CB', name:'Henrik'},
     {pos:'CM', name:'Jonas'},
-    {pos:'ST', name:'Ola'},
+    {pos:'LM', name:'Sofie'},
     {pos:'GK', name:'Maja'}
   ],
   myBio: 'Best hour of my week. Here for good passes, fresh air, and post-match coffee.',
+  suggestedShoutoutTo: 'Erik',
+  thread: [
+    {
+      id: 101,
+      author: 'Erik',
+      time: 'Thu 20:18',
+      text: 'Whoever finds the ball I put over the fence can keep it.',
+      replies: [
+        {author:'Sofie', text:'Pretty sure it landed in the Akerselva.'}
+      ]
+    },
+    {
+      id: 102,
+      author: 'Ida',
+      time: 'Thu 20:24',
+      text: 'Mats apologised to the post. I heard it.',
+      replies: []
+    },
+    {
+      id: 103,
+      author: 'Amir',
+      time: 'Thu 20:41',
+      text: 'Same time next Thursday? That was the best game we have had all autumn.',
+      replies: []
+    }
+  ],
   shoutouts: [
     {
       id: 1,
       to: 'Jonas L.',
       from: 'Sofie',
-      tag: 'Made someone feel welcome',
-      text: 'Always passes to the new guy and keeps the mood light even when we are down.',
+      tag: 'Good energy',
+      text: 'Always keeps the mood light even when we are two goals down.',
       time: 'Last Thursday'
     },
     {
       id: 2,
       to: 'Mats',
       from: 'Amir',
-      tag: 'Pure Fair Play',
-      text: 'Checked in on the opponent who slipped and helped him up right away. Class act.',
+      tag: '',
+      text: 'Checked in on the opponent who slipped and helped him up right away.',
       time: 'Last Thursday'
     },
     {
       id: 3,
       to: 'Jonas L.',
-      from: 'Henrik N.',
-      tag: 'Warm welcome',
-      text: 'Thank you for saying hi before my first match — made showing up alone way less intimidating.',
-      time: '2 weeks ago'
+      from: 'Amir',
+      tag: '',
+      text: 'Thanks for saying hi before my first match earlier this autumn — made showing up alone way less awkward.',
+      time: 'Last month'
     }
   ]
 };
 
-const SCOUT_PLAYERS = [
-  {
-    id: 'henrik',
-    initials: 'HN',
-    name: 'Henrik N.',
-    pos: 'CB',
-    dist: '1.2 km',
-    thu: true,
-    avail: 'Mon, Thu · 18–22',
-    bio: 'New in Oslo this autumn. Miss casual 7-a-side with good people.',
-    note: '“Super easygoing and always encourages teammates.”'
-  },
-  {
-    id: 'lea',
-    initials: 'LA',
-    name: 'Lea A.',
-    pos: 'CB',
-    dist: '2.0 km',
-    thu: true,
-    avail: 'Tue, Thu · after 17',
-    bio: 'Plays for the fresh air and laughs. Happy to jump in on short notice.',
-    note: '“Brought thermoses of tea after a rainy Tuesday game.”'
-  },
-  {
-    id: 'ola',
-    initials: 'OK',
-    name: 'Ola K.',
-    pos: 'CM',
-    dist: '2.4 km',
-    thu: true,
-    avail: 'Thu, Sat · all day',
-    bio: 'Haven’t played since high school, looking for a friendly squad.',
-    note: '“Zero ego, huge smile the whole match.”'
-  },
-  {
-    id: 'maja',
-    initials: 'MV',
-    name: 'Maja V.',
-    pos: 'GK',
-    dist: '2.9 km',
-    thu: false,
-    avail: 'Wed, Sun · 19–21',
-    bio: 'Actually enjoys playing keeper! Always up for post-match coffee.',
-    note: '“Kept everyone laughing from the goal line.”'
-  },
-  {
-    id: 'tarik',
-    initials: 'TM',
-    name: 'Tarik M.',
-    pos: 'ST',
-    dist: '1.6 km',
-    thu: true,
-    avail: 'Thu, Fri · 18–21',
-    bio: 'Student at BI Nydalen. Wants an excuse to get off screens.',
-    note: '“Great energy and passes instead of hogging the ball.”'
-  }
-];
-
-const TEAMMATES = [
-  {name:'Amir', pos:'ST', initials:'AM', bio:'Plays to clear his head after lectures.'},
-  {name:'Sofie', pos:'LM', initials:'SO', bio:'Organizes the post-match coffee runs.'},
-  {name:'Jonas L.', pos:'CM', initials:'JL', bio:'Best hour of my week.'},
-  {name:'Erik', pos:'RM', initials:'ER', bio:'Still thinks he is 19 on the wing.'},
-  {name:'Mats', pos:'CB', initials:'MA', bio:'First to help anyone up after a tackle.'},
-  {name:'Henrik N.', pos:'CB', initials:'HN', bio:'New in Oslo, joining his first match!'},
-  {name:'Ida', pos:'GK', initials:'ID', bio:'Unbeatable morale from the back.'}
-];
-
 const SCIENCE_BY_TAB = {
   home: {
     badge: 'Home · Anticipation, Reaching Out & Third Half',
-    title: 'Turning a match into a weekly anchor of belonging',
-    desc: 'Instead of passive scrolling, Home builds positive anticipation for an upcoming real-world gathering, lowers the friction to welcome a newcomer, and normalizes staying 15 minutes afterward to talk.',
+    title: 'Something to look forward to on a Tuesday',
+    desc: 'Home shows when the next real-world match happens, prompts a quick hello when someone new joins, and makes it easy to stay 15 minutes for coffee afterward.',
     points: [
-      '<b>Regular rituals beat the hedonic treadmill:</b> Mochon, Norton, & Ariely (2008) show that recurring weekly exercise and social gatherings create sustained boosts in well-being.',
-      '<b>Reaching out matters more than we think:</b> Liu et al. (2023) and Epley & Schroeder (2014) find people systematically underestimate how warmly a simple hello is received.',
-      '<b>Savoring together:</b> The Third Half check-in extends positive emotion after the match (Jose et al., 2012) and converts casual play into real relationships (Baumeister & Leary, 1995).'
+      '<b>Regular habits:</b> Mochon, Norton, &amp; Ariely (2008) found that regular exercise and religious practice give repeated lifts in well-being.',
+      '<b>Anticipation worked in class:</b> In our ELE3922 Prolific study, anticipating a positive event lifted immediate mood (including Prof G’s condition), though nothing moved overall life happiness.',
+      '<b>Reaching out:</b> People underestimate how much others appreciate a brief hello (Liu et al., 2023) and expect talking to strangers to feel worse than it does (Epley &amp; Schroeder, 2014).'
     ]
   },
   team: {
-    badge: 'Team · Green Exercise, Flow & Anti-Clique Shuffling',
-    title: 'Shared play without status hierarchies',
-    desc: 'Match mode keeps the fun of seeing your squad on a pitch, while Practice Shuffle mixes teams strictly by position — never by skill rating — so everyone plays with everyone.',
+    badge: 'Team · Exercise, Outdoors & Mixing Squads',
+    title: 'Play with everyone, keep it simple',
+    desc: 'Match view shows who is playing. Practice Shuffle splits each position pair (GK, ST, CB, CM) evenly between teams, then places the two wingers randomly — never by skill.',
     points: [
-      '<b>Outdoor exercise lifts mood fast:</b> Hansen et al. (2001) and Barton & Pretty (2010) demonstrate rapid mood and mental-health gains from short bouts of outdoor “green exercise.”',
-      '<b>Present-moment absorption (Flow):</b> Team play keeps attention locked in the moment, countering unhappy mind-wandering (Killingsworth & Gilbert, 2010; Csikszentmihalyi, 2004).',
-      '<b>Reducing social friction:</b> One-tap shuffling removes awkward team-picking and connects weak ties across the squad (Iyengar & Lepper, 2000; Fowler & Christakis, 2008).'
+      '<b>Short bouts help mood:</b> Hansen, Stevens, &amp; Coast (2001) found mood gains from brief exercise (indoor cycling), and Barton &amp; Pretty (2010) showed added mental-health benefits from exercise in green outdoor spaces.',
+      '<b>Attention in the moment:</b> Active play may encourage absorption and reduce mind-wandering, which Killingsworth &amp; Gilbert (2010) linked to lower happiness.',
+      '<b>Less awkwardness:</b> One-tap position shuffling skips captain picks so everyone mixes across friend groups.'
     ]
   },
   scout: {
-    badge: 'Scouting · Sorted by Availability, Never by Skill',
-    title: 'Scouting for teammates, not talent',
-    desc: 'When a team is short a player, Benchwarmers connects them with nearby people who are free and open to join. Sorting by availability removes performance anxiety and welcomes newcomers to a city.',
+    badge: 'Scouting · Sorted by Availability & Distance',
+    title: 'Find a teammate, not a ringer',
+    desc: 'When a team is short a player, Scout filters by position and Thursday availability, then sorts strictly by distance. Profiles show availability and a short note from a past teammate.',
     points: [
-      '<b>Mistakenly seeking solitude:</b> Epley & Schroeder (2014) show that interacting with strangers boosts well-being far more than people predict.',
-      '<b>Countering social disconnection:</b> Eisenberger (2012) documents the deep psychological cost of exclusion; “Open to join” creates an explicit invitation into a community.',
-      '<b>No rank comparison:</b> Replacing skill scores with availability and teammate notes avoids status-driven dissatisfaction (Boyce et al., 2010).'
+      '<b>Mistakenly seeking solitude:</b> Epley &amp; Schroeder (2014) showed people enjoy talking to strangers more than they expect.',
+      '<b>Social pain:</b> Eisenberger (2012) linked social exclusion to brain regions involved in physical pain; “Open to join” makes asking to play normal.',
+      '<b>No skill tiers:</b> Boyce, Brown, &amp; Moore (2010) found income rank predicted life satisfaction better than income itself. I assume football ratings work similarly: someone always has to be last.'
     ]
   },
-  shoutouts: {
-    badge: 'Shoutouts · Gratitude & Compliments (No MVP Ranking)',
-    title: 'Peer appreciation instead of zero-sum awards',
-    desc: 'Based on instructor feedback to tone down gamification, we replaced competitive MVP voting with open, non-ranked Shoutouts: any player can thank or compliment any teammate after a game.',
+  chat: {
+    badge: 'Chat · Match Talk & Open Shoutouts',
+    title: 'Keep the banter, add real thanks',
+    desc: 'After Class 8 feedback, I added a plain match thread (no like counts) so players can joke about Thursday’s game, plus open Shoutouts that replace MVP voting. Each week the app quietly suggests one teammate to write to so nobody is left out.',
     points: [
-      '<b>Underestimating compliments:</b> Boothby & Bohns (2021) show givers underestimate how much a genuine compliment lifts the recipient’s mood.',
-      '<b>Gratitude & generosity:</b> Expressing appreciation benefits both giver and receiver (Emmons & McCullough, 2003; Park et al., 2017) and builds social resources (Fredrickson, 2001).',
-      '<b>Protecting intrinsic motivation:</b> Dropping MVP trophies and leaderboards prevents extrinsic rewards from crowding out joy (Ryan & Deci, 2000; Lepper et al., 2005).'
+      '<b>Why send it to a person:</b> In our Class 4 study, a thank-you message had no overall effect, though the 46% who actually sent theirs were happier in the moment than those who only wrote it.',
+      '<b>Compliments land better than we think:</b> Boothby &amp; Bohns (2021) found givers underestimate how good a compliment makes the recipient feel and overestimate how awkward the recipient will feel.',
+      '<b>No hidden popularity score:</b> There are no like counts or shoutout totals on the wall.'
     ]
   },
   card: {
-    badge: 'My Card · Identity & Belonging Without Ratings',
-    title: 'Keeping the football charm, stripping the comparison',
-    desc: 'Inspired by FIFA cards so amateur players genuinely want to use the app — but deliberately stripped of OVR scores, goal counters, and leaderboards. Your card holds your story and the kind words teammates wrote about you.',
+    badge: 'My Card · Identity Without Ratings',
+    title: 'Keep the fun part of FIFA, drop the score',
+    desc: 'The card keeps the charm of building a real-life squad, but shows neutral details, what you usually bring, and notes from teammates — no overall rating, goal tally, or leaderboard.',
     points: [
-      '<b>Rank hurts life satisfaction:</b> Boyce, Brown, & Moore (2010) show relative rank drives dissatisfaction; removing ratings protects enjoyment.',
-      '<b>Intrinsic vs. extrinsic goals:</b> Focusing on relatedness and meaning rather than status metrics aligns with Self-Determination Theory (Ryan & Deci, 2000; Nickerson et al., 2003).',
-      '<b>Savoring archive:</b> Re-reading genuine teammate shoutouts lets players savor social warmth long after match day (Jose et al., 2012).'
+      '<b>Intrinsic motivation:</b> Under Self-Determination Theory (Ryan &amp; Deci, 2000), external rewards can crowd out intrinsic joy under certain conditions.',
+      '<b>Savoring:</b> Re-reading a note from a teammate lets you savor a good match after it ends (Jose, Lim, &amp; Bryant, 2012).',
+      '<b>No counts:</b> Teammate notes are listed without a counter so they never turn into a score.'
     ]
   }
 };
 
 function loadState(){
   try{
-    const raw = localStorage.getItem('benchwarmers_v2_state');
+    const raw = localStorage.getItem('benchwarmers_v3_state');
     if(!raw) return structuredClone(DEFAULT_STATE);
     return {...structuredClone(DEFAULT_STATE), ...JSON.parse(raw)};
   }catch{
@@ -691,7 +718,7 @@ function loadState(){
 }
 let state = loadState();
 function saveState(){
-  try{ localStorage.setItem('benchwarmers_v2_state', JSON.stringify(state)); }catch{}
+  try{ localStorage.setItem('benchwarmers_v3_state', JSON.stringify(state)); }catch{}
 }
 
 function showToast(msg){
@@ -713,23 +740,39 @@ document.getElementById('modal').addEventListener('click', e => {
   if(e.target.id === 'modal') closeModal();
 });
 
-// Live countdown target: 2 days, 1 hr, 32 min from load
-const MATCH_TARGET = Date.now() + ((2*24*60 + 1*60 + 32)*60)*1000;
-function updateCountdown(){
-  const diff = Math.max(0, MATCH_TARGET - Date.now());
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  const elD = document.getElementById('cd-d');
-  if(elD){
-    elD.textContent = String(d);
-    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
-    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
-    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+// Real next Thursday at 19:00 local time
+function getNextThursday1900(){
+  const now = new Date();
+  const target = new Date(now);
+  const day = now.getDay(); // 0 Sun .. 4 Thu
+  let diffDays = (4 - day + 7) % 7;
+  target.setDate(now.getDate() + diffDays);
+  target.setHours(19, 0, 0, 0);
+  if(target <= now){
+    target.setDate(target.getDate() + 7);
   }
+  return target;
 }
-setInterval(updateCountdown, 1000);
+function formatCountdown(){
+  const now = new Date();
+  const target = getNextThursday1900();
+  const diffMs = Math.max(0, target - now);
+  const totalMin = Math.floor(diffMs / 60000);
+  const d = Math.floor(totalMin / (60 * 24));
+  const h = Math.floor((totalMin % (60 * 24)) / 60);
+  const m = totalMin % 60;
+  if(d === 0) return `Tonight · ${h}h ${m}m to kick-off`;
+  if(d === 1) return `Tomorrow · ${h}h ${m}m to kick-off`;
+  return `${d} days, ${h}h to kick-off`;
+}
+function formatMatchDate(){
+  const t = getNextThursday1900();
+  return t.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}) + ' · 19:00';
+}
+setInterval(() => {
+  const el = document.getElementById('cd-main');
+  if(el) el.textContent = formatCountdown();
+}, 30000);
 
 function renderScience(){
   const info = SCIENCE_BY_TAB[state.tab];
@@ -742,10 +785,75 @@ function renderScience(){
 }
 
 function renderHome(){
-  const stayingCount = state.thirdHalfList.length + (state.thirdHalfGoing ? 1 : 0);
-  const stayingNames = state.thirdHalfGoing
-    ? ['You', ...state.thirdHalfList].join(', ')
-    : state.thirdHalfList.join(', ');
+  const slot = state.cbSlot;
+  const cbPlayer = getPlayerById(slot.playerId);
+  const confirmedCount = slot.status === 'confirmed' ? 7 : 6;
+  const badgeText = slot.status === 'confirmed'
+    ? '7 of 7 confirmed'
+    : slot.status === 'pending'
+      ? '6 of 7 · 1 invited'
+      : '6 of 7 · need 1 CB';
+
+  const stayingList = [...state.thirdHalfCore];
+  if(slot.status === 'confirmed' && cbPlayer) stayingList.push(`${cbPlayer.name.split(' ')[0]} (new)`);
+  if(state.thirdHalfGoing) stayingList.unshift('You');
+
+  let welcomeHtml = '';
+  if(slot.status === 'confirmed' && cbPlayer){
+    const sent = state.welcomeNotes[cbPlayer.id];
+    const first = cbPlayer.name.split(' ')[0];
+    welcomeHtml = `
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <span class="label">Warm welcome</span>
+          <span class="tag-pill">New teammate</span>
+        </div>
+        <div class="row">
+          <div class="avatar gold">${esc(cbPlayer.initials)}</div>
+          <div class="grow">
+            <div class="t1">${esc(first)}’s first match</div>
+            <div class="t2">${sent ? `You wrote: “${esc(sent)}”` : 'A quick hello before kick-off makes showing up alone easier.'}</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <button class="btn ${sent ? 'ghost' : ''}" id="btn-say-hi">
+            ${sent ? '✓ Welcome note sent (edit)' : `Send ${esc(first)} a quick hello`}
+          </button>
+        </div>
+      </div>
+    `;
+  } else if(slot.status === 'pending' && cbPlayer){
+    const first = cbPlayer.name.split(' ')[0];
+    welcomeHtml = `
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <span class="label">Invite pending</span>
+          <span class="tag-pill">Waiting</span>
+        </div>
+        <div class="t1">Waiting for ${esc(cbPlayer.name)} to reply</div>
+        <div class="t2">You invited ${esc(first)} to take the open CB spot.</div>
+        <div style="margin-top:10px">
+          <button class="btn ghost" id="btn-sim-accept">Demo: simulate ${esc(first)} accepting</button>
+        </div>
+      </div>
+    `;
+  } else {
+    welcomeHtml = `
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <span class="label">One spot open</span>
+          <span class="tag-pill">6 of 7</span>
+        </div>
+        <div class="t1">Need one centre back for Thursday</div>
+        <div class="t2">Check Scout for nearby players who are free at 19:00.</div>
+        <div style="margin-top:10px">
+          <button class="btn" id="btn-go-scout">Find a CB in Scout</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const topPost = state.thread[0];
 
   return `
     <div class="apphead">
@@ -758,47 +866,25 @@ function renderHome(){
 
     <div class="countdown">
       <div class="cd-top">
-        <span class="cd-label">Kick-off in</span>
-        <span class="cd-badge">7 of 7 confirmed</span>
+        <span class="cd-label">Kick-off</span>
+        <span class="cd-badge">${esc(badgeText)}</span>
       </div>
-      <div class="cd-grid">
-        <div class="cd-box"><b id="cd-d">2</b><span>days</span></div>
-        <div class="cd-box"><b id="cd-h">01</b><span>hrs</span></div>
-        <div class="cd-box"><b id="cd-m">32</b><span>min</span></div>
-        <div class="cd-box"><b id="cd-s">00</b><span>sec</span></div>
-      </div>
+      <div class="cd-main" id="cd-main">${esc(formatCountdown())}</div>
       <div class="cd-meta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Voldsløkka Pitch 2 · Thu 19:00 · vs Torshov United
+        Voldsløkka Pitch 2 · ${esc(formatMatchDate())}
       </div>
     </div>
 
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <span class="label">Warm welcome</span>
-        <span class="tag-pill">New teammate</span>
-      </div>
-      <div class="row">
-        <div class="avatar gold">HN</div>
-        <div class="grow">
-          <div class="t1">Henrik’s first match</div>
-          <div class="t2">${state.welcomedHenrik ? `You wrote: “${state.welcomeMessage}”` : 'Just moved to Oslo. A quick hello makes showing up easy.'}</div>
-        </div>
-      </div>
-      <div style="margin-top:10px">
-        <button class="btn ${state.welcomedHenrik ? 'ghost' : ''}" id="btn-say-hi">
-          ${state.welcomedHenrik ? '✓ Welcome note sent (edit)' : 'Send Henrik a quick hello'}
-        </button>
-      </div>
-    </div>
+    ${welcomeHtml}
 
     <div class="panel">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <span class="label">The Third Half</span>
-        <span class="tag-pill">${stayingCount} staying</span>
+        <span class="tag-pill">${stayingList.length} staying</span>
       </div>
       <div class="t1">15 min coffee &amp; chat after the whistle</div>
-      <div class="t2" style="margin-top:4px">Going: ${stayingNames}</div>
+      <div class="t2" style="margin-top:4px">Going: ${esc(stayingList.join(', '))}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
         <button class="btn ${state.thirdHalfGoing ? '' : 'subtle'}" id="btn-th-yes">
           ${state.thirdHalfGoing ? '✓ I’m staying' : 'Count me in'}
@@ -810,50 +896,67 @@ function renderHome(){
     </div>
 
     <div class="panel">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <span class="label">Latest teammate shoutout</span>
-        <button class="btn sm ghost" id="go-shoutouts">See all</button>
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <span class="label">Thursday’s match chat</span>
+        <button class="btn sm ghost" id="go-chat">Open thread</button>
       </div>
-      <div class="t1" style="font-weight:600;font-size:13.5px;line-height:1.4">“${state.shoutouts[0].text}”</div>
-      <div class="t2" style="margin-top:6px">From <b>${state.shoutouts[0].from}</b> to <b>${state.shoutouts[0].to}</b> · ${state.shoutouts[0].tag}</div>
+      <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.4"><b>${esc(topPost.author)}:</b> “${esc(topPost.text)}”</div>
+      <div class="t2" style="margin-top:5px">${topPost.replies.length} ${topPost.replies.length === 1 ? 'reply' : 'replies'} · No like counts</div>
     </div>
   `;
 }
 
 function renderTeam(){
+  const slot = state.cbSlot;
+  const cbPlayer = getPlayerById(slot.playerId);
+
+  let cbButton = `<button class="pl empty" style="left:71%;top:66%" id="open-spot-btn"><span class="dot">CB</span><span class="nm">Open spot</span></button>`;
+  let statusTitle = '6 of 7 confirmed';
+  let statusSub = 'Need one centre back for Thursday 19:00.';
+  let actionBtn = `<button class="btn sm ghost" id="toggle-spot-btn">Scout CB</button>`;
+
+  if(slot.status === 'confirmed' && cbPlayer){
+    cbButton = `<button class="pl new" style="left:71%;top:66%" data-player-id="${esc(cbPlayer.id)}"><span class="dot">CB</span><span class="nm">${esc(cbPlayer.name.split(' ')[0])} · new</span></button>`;
+    statusTitle = '7 of 7 confirmed';
+    statusSub = 'Tap any player on the pitch to see their note.';
+    actionBtn = `<button class="btn sm ghost" id="toggle-spot-btn">Simulate drop-out</button>`;
+  } else if(slot.status === 'pending' && cbPlayer){
+    cbButton = `<button class="pl pending" style="left:71%;top:66%" data-player-id="${esc(cbPlayer.id)}"><span class="dot">CB</span><span class="nm">${esc(cbPlayer.name.split(' ')[0])} · invited</span></button>`;
+    statusTitle = `6 of 7 · ${cbPlayer.name.split(' ')[0]} invited`;
+    statusSub = 'Waiting for reply.';
+    actionBtn = `<button class="btn sm ghost" id="btn-sim-accept-team">Simulate accept</button>`;
+  }
+
   const matchHtml = `
     <div class="pitch">
       <div class="ln" style="inset:10px;border-radius:6px"></div>
       <div class="ln" style="left:10px;right:10px;top:50%;border-width:1.8px 0 0 0"></div>
       <div class="ln" style="left:50%;top:50%;width:72px;height:72px;border-radius:50%;transform:translate(-50%,-50%)"></div>
       <div class="ln" style="left:50%;bottom:10px;width:130px;height:46px;transform:translateX(-50%);border-bottom:0"></div>
-      <button class="pl" style="left:50%;top:16%" data-player="Amir"><span class="dot">ST</span><span class="nm">Amir</span></button>
-      <button class="pl" style="left:21%;top:38%" data-player="Sofie"><span class="dot">LM</span><span class="nm">Sofie</span></button>
-      <button class="pl" style="left:50%;top:43%" data-player="Jonas L."><span class="dot">CM</span><span class="nm">Jonas</span></button>
-      <button class="pl" style="left:79%;top:38%" data-player="Erik"><span class="dot">RM</span><span class="nm">Erik</span></button>
-      <button class="pl" style="left:29%;top:66%" data-player="Mats"><span class="dot">CB</span><span class="nm">Mats</span></button>
-      ${state.filledCbName
-        ? `<button class="pl new" style="left:71%;top:66%" data-player="Henrik N."><span class="dot">CB</span><span class="nm">${state.filledCbName}</span></button>`
-        : `<button class="pl empty" style="left:71%;top:66%" id="open-spot-btn"><span class="dot">CB</span><span class="nm">Open spot</span></button>`
-      }
-      <button class="pl" style="left:50%;top:86%" data-player="Ida"><span class="dot">GK</span><span class="nm">Ida</span></button>
+      <button class="pl" style="left:50%;top:16%" data-player-id="amir"><span class="dot">ST</span><span class="nm">Amir</span></button>
+      <button class="pl" style="left:21%;top:38%" data-player-id="sofie"><span class="dot">LM</span><span class="nm">Sofie</span></button>
+      <button class="pl" style="left:50%;top:43%" data-player-id="jonas"><span class="dot">CM</span><span class="nm">Jonas</span></button>
+      <button class="pl" style="left:79%;top:38%" data-player-id="erik"><span class="dot">RM</span><span class="nm">Erik</span></button>
+      <button class="pl" style="left:29%;top:66%" data-player-id="mats"><span class="dot">CB</span><span class="nm">Mats</span></button>
+      ${cbButton}
+      <button class="pl" style="left:50%;top:86%" data-player-id="ida"><span class="dot">GK</span><span class="nm">Ida</span></button>
     </div>
 
     <div class="panel row">
       <div class="grow">
-        <div class="t1">${state.filledCbName ? '7 of 7 confirmed' : '6 of 7 confirmed'}</div>
-        <div class="t2">${state.filledCbName ? 'Tap any player on the pitch to view their bio.' : 'Need one centre back for Thursday 19:00.'}</div>
+        <div class="t1">${esc(statusTitle)}</div>
+        <div class="t2">${esc(statusSub)}</div>
       </div>
-      <button class="btn sm ghost" id="toggle-spot-btn">${state.filledCbName ? 'Simulate drop-out' : 'Scout CB'}</button>
+      ${actionBtn}
     </div>
   `;
 
   const pairA = state.practiceBibs[0].name;
-  const pairB = state.practiceBibs[2].name;
+  const pairB = state.practiceBibs[3].name;
   const practiceHtml = `
     <div class="panel" style="display:flex;flex-direction:column;gap:8px">
       <div class="t1">Tuesday Practice · 10 going</div>
-      <div class="t2">Mixed randomly by position only — never by skill. Play with everyone, no score to protect.</div>
+      <div class="t2">Splits each position pair (ST, CB, CM, GK) evenly, then places the two wide players randomly.</div>
       <button class="btn" id="btn-shuffle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
         Shuffle teams ${state.shuffleCount > 0 ? `(mix #${state.shuffleCount + 1})` : ''}
@@ -863,19 +966,19 @@ function renderTeam(){
     <div class="teams-grid">
       <div class="team-box bibs">
         <div class="th"><span class="bib-sq"></span>Bibs</div>
-        ${state.practiceBibs.map(p => `<div class="prow"><span class="pdot">${p.pos}</span>${p.name}</div>`).join('')}
+        ${state.practiceBibs.map(p => `<div class="prow"><span class="pdot">${esc(p.pos)}</span>${esc(p.name)}</div>`).join('')}
       </div>
       <div class="team-box">
         <div class="th"><span class="bib-sq white"></span>No bibs</div>
-        ${state.practiceNoBibs.map(p => `<div class="prow"><span class="pdot">${p.pos}</span>${p.name}</div>`).join('')}
+        ${state.practiceNoBibs.map(p => `<div class="prow"><span class="pdot">${esc(p.pos)}</span>${esc(p.name)}</div>`).join('')}
       </div>
     </div>
 
     <div class="panel row">
-      <div class="avatar">✨</div>
+      <div class="avatar">↔</div>
       <div class="grow">
-        <div class="t1">Fresh pairing</div>
-        <div class="t2">${pairA} and ${pairB} are teamed up together this session.</div>
+        <div class="t1">Paired together this session</div>
+        <div class="t2">${esc(pairA)} and ${esc(pairB)} are on the same side.</div>
       </div>
     </div>
   `;
@@ -896,17 +999,23 @@ function renderTeam(){
 }
 
 function renderScout(){
-  const filtered = SCOUT_PLAYERS.filter(p => {
-    if(state.scoutFilterPos !== 'ALL' && p.pos !== state.scoutFilterPos) return false;
-    if(state.scoutOnlyThu && !p.thu) return false;
-    return true;
-  });
+  // Filter then sort genuinely by Thursday availability (desc) and distance (asc)
+  const filtered = SCOUT_PLAYERS
+    .filter(p => {
+      if(state.scoutFilterPos !== 'ALL' && p.pos !== state.scoutFilterPos) return false;
+      if(state.scoutOnlyThu && !p.thu) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      if(a.thu !== b.thu) return a.thu ? -1 : 1;
+      return a.distKm - b.distKm;
+    });
 
   return `
     <div class="apphead">
       <div>
         <h1>Scouting</h1>
-        <div class="sub">Find teammates by availability — never by skill</div>
+        <div class="sub">Sorted by availability, then distance</div>
       </div>
     </div>
 
@@ -919,69 +1028,110 @@ function renderScout(){
       </button>
     </div>
 
-    <div class="label">${filtered.length} players nearby · sorted by availability</div>
+    <div class="label">${filtered.length} players nearby · closest first</div>
 
     ${filtered.map(p => {
+      const isConfirmed = state.cbSlot.status === 'confirmed' && state.cbSlot.playerId === p.id;
+      const isPending = state.cbSlot.status === 'pending' && state.cbSlot.playerId === p.id;
       const invited = state.invitedScoutIds.includes(p.id);
+      const btnLabel = isConfirmed ? '✓ On squad' : isPending ? 'Pending…' : invited ? '✓ Invited' : 'Invite';
+      const btnClass = (isConfirmed || isPending || invited) ? 'ghost' : '';
       return `
         <div class="panel" style="display:flex;flex-direction:column;gap:8px">
           <div class="row">
-            <div class="avatar">${p.initials}</div>
+            <div class="avatar">${esc(p.initials)}</div>
             <div class="grow">
-              <div class="t1">${p.name} <span style="font-weight:600;color:var(--brand);font-size:12.5px">· ${p.pos}</span></div>
-              <div class="t2">${p.dist} · Free: ${p.avail}</div>
+              <div class="t1">${esc(p.name)} <span style="font-weight:600;color:var(--brand);font-size:12.5px">· ${esc(p.pos)}</span></div>
+              <div class="t2">${p.distKm.toFixed(1)} km · Free: ${esc(p.avail)}</div>
             </div>
-            <button class="btn sm ${invited ? 'ghost' : ''}" data-invite="${p.id}">
-              ${invited ? '✓ Invited' : 'Invite'}
-            </button>
+            <button class="btn sm ${btnClass}" data-invite="${esc(p.id)}">${btnLabel}</button>
           </div>
-          <div class="t2" style="color:var(--ink)">${p.bio}</div>
+          <div class="t2" style="color:var(--ink)">${esc(p.bio)}</div>
           <div style="font-size:12px;color:var(--brand-ink);background:var(--brand-soft);padding:6px 9px;border-radius:9px">
-            Teammate note: ${p.note}
+            Past teammate note: ${esc(p.note)}
           </div>
         </div>
       `;
     }).join('')}
 
     <button class="btn ${state.openToJoinSelf ? '' : 'ghost'}" id="btn-self-open">
-      ${state.openToJoinSelf ? '✓ You are listed as Open to join nearby' : 'Mark myself open to join nearby teams'}
+      ${state.openToJoinSelf ? '✓ Listed as Open to join nearby' : 'Mark myself open to join nearby teams'}
     </button>
   `;
 }
 
-function renderShoutouts(){
-  return `
-    <div class="apphead">
-      <div>
-        <h1>Shoutouts</h1>
-        <div class="sub">Post-match appreciation · No rankings, no MVP</div>
-      </div>
+function renderChat(){
+  const recipients = CORE_SQUAD.filter(p => p.id !== 'jonas');
+  const cbPlayer = state.cbSlot.status === 'confirmed' ? getPlayerById(state.cbSlot.playerId) : null;
+  if(cbPlayer && !recipients.some(r => r.id === cbPlayer.id)) recipients.push(cbPlayer);
+
+  const threadHtml = `
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+      <div class="label">Thursday’s match thread</div>
+      <textarea id="post-text" rows="2" placeholder="Say something about the game…"></textarea>
+      <button class="btn" id="btn-post">Post to squad</button>
     </div>
 
+    ${state.thread.map(post => `
+      <div class="thread-item">
+        <div class="thread-head">
+          <b>${esc(post.author)}</b>
+          <span>${esc(post.time)}</span>
+        </div>
+        <div class="thread-body">${esc(post.text)}</div>
+        ${post.replies.length ? `
+          <div class="reply-list">
+            ${post.replies.map(r => `<div class="reply-item"><b>${esc(r.author)}:</b> ${esc(r.text)}</div>`).join('')}
+          </div>
+        ` : ''}
+        <button class="reply-link" data-reply-id="${post.id}">Reply</button>
+      </div>
+    `).join('')}
+  `;
+
+  const shoutoutsHtml = `
     <div class="panel" style="display:flex;flex-direction:column;gap:9px">
-      <div class="label">Appreciate a teammate</div>
+      <div class="label">Send a post-match shoutout</div>
+      <div class="t2" style="color:var(--brand-ink);background:var(--brand-soft);padding:7px 9px;border-radius:9px">
+        This week’s quiet prompt: write a quick note to <b>${esc(state.suggestedShoutoutTo)}</b> so nobody gets left out. (You can pick anyone.)
+      </div>
       <select id="so-to">
-        ${TEAMMATES.filter(t => t.name !== 'Jonas L.').map(t => `<option value="${t.name}">${t.name} (${t.pos})</option>`).join('')}
+        ${recipients.map(t => `<option value="${esc(t.name)}" ${t.name === state.suggestedShoutoutTo ? 'selected' : ''}>${esc(t.name)} (${esc(t.pos)})</option>`).join('')}
       </select>
+      <textarea id="so-text" rows="2" placeholder="Write one specific thing you appreciated…"></textarea>
+      <div class="label" style="font-size:10px">Optional tag</div>
       <div class="chips" id="so-tags">
-        ${['Made someone feel welcome','Great energy','Pure Fair Play','Always passes'].map((tag, i) => `
-          <button type="button" class="chip ${i === 0 ? 'on' : ''}" data-sotag="${tag}">${tag}</button>
+        ${['Warm welcome','Good energy','Always passes'].map(tag => `
+          <button type="button" class="chip" data-sotag="${esc(tag)}">${esc(tag)}</button>
         `).join('')}
       </div>
-      <textarea id="so-text" rows="2" placeholder="Write one specific thing you appreciated today…"></textarea>
       <button class="btn" id="btn-send-so">Send shoutout</button>
     </div>
 
-    <div class="label">Team appreciation wall (${state.shoutouts.length})</div>
+    <div class="label">Team appreciation wall</div>
     ${state.shoutouts.map(s => `
       <div class="quote-card">
-        <div class="q-text">“${s.text}”</div>
+        <div class="q-text">“${esc(s.text)}”</div>
         <div class="q-meta">
-          <span><b>${s.from}</b> → <b>${s.to}</b></span>
-          <span class="tag-pill">${s.tag}</span>
+          <span><b>${esc(s.from)}</b> → <b>${esc(s.to)}</b></span>
+          ${s.tag ? `<span class="tag-pill">${esc(s.tag)}</span>` : `<span>${esc(s.time)}</span>`}
         </div>
       </div>
     `).join('')}
+  `;
+
+  return `
+    <div class="apphead">
+      <div>
+        <h1>Squad chat</h1>
+        <div class="sub">Match talk &amp; shoutouts · No likes, no MVP</div>
+      </div>
+    </div>
+    <div class="seg">
+      <button class="${state.chatMode === 'thread' ? 'active' : ''}" data-cmode="thread">Thursday’s match</button>
+      <button class="${state.chatMode === 'shoutouts' ? 'active' : ''}" data-cmode="shoutouts">Shoutouts</button>
+    </div>
+    ${state.chatMode === 'thread' ? threadHtml : shoutoutsHtml}
   `;
 }
 
@@ -991,7 +1141,7 @@ function renderCard(){
     <div class="apphead">
       <div>
         <h1>My card</h1>
-        <div class="sub">Belonging profile · Season 2026</div>
+        <div class="sub">Grünerløkka FK · Season 2026</div>
       </div>
       <div class="avatar">JL</div>
     </div>
@@ -1007,16 +1157,11 @@ function renderCard(){
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       </div>
       <div class="name">JONAS L.</div>
-      <div class="facts">
-        <span><b>24</b>years</span>
-        <span><b>182</b>cm</span>
-        <span><b>R</b>foot</span>
-        <span><b>#7</b>shirt</span>
+      <div class="human-fact">
+        <b>Usually brings</b>
+        The spare bibs<br>
+        <span style="opacity:.75;font-size:10.5px">Shirt #7 · Age 24</span>
       </div>
-    </div>
-
-    <div style="text-align:center">
-      <span class="no-rating-pill">✓ Zero skill ratings · Zero leaderboards</span>
     </div>
 
     <div class="panel">
@@ -1024,19 +1169,24 @@ function renderCard(){
         <span class="label">Why I play</span>
         <button class="btn sm ghost" id="btn-edit-bio">Edit</button>
       </div>
-      <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.45">${state.myBio}</div>
+      <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.45">${esc(state.myBio)}</div>
     </div>
 
-    <div class="label">Words from teammates (${myNotes.length})</div>
+    <div class="label">Words from teammates</div>
     ${myNotes.map(n => `
       <div class="quote-card">
-        <div class="q-text">“${n.text}”</div>
+        <div class="q-text">“${esc(n.text)}”</div>
         <div class="q-meta">
-          <span>From <b>${n.from}</b> · ${n.time}</span>
-          <span class="tag-pill">${n.tag}</span>
+          <span>From <b>${esc(n.from)}</b></span>
+          <span>${esc(n.time)}</span>
         </div>
       </div>
     `).join('')}
+
+    <div class="mobile-footer-links">
+      <a class="btn subtle" style="text-decoration:none;font-size:12.5px" href="../">Landing page</a>
+      <button class="btn subtle" style="font-size:12.5px" id="reset-demo-mobile" type="button">Reset demo</button>
+    </div>
   `;
 }
 
@@ -1049,12 +1199,19 @@ function render(){
   if(state.tab === 'home') view.innerHTML = renderHome();
   else if(state.tab === 'team') view.innerHTML = renderTeam();
   else if(state.tab === 'scout') view.innerHTML = renderScout();
-  else if(state.tab === 'shoutouts') view.innerHTML = renderShoutouts();
+  else if(state.tab === 'chat') view.innerHTML = renderChat();
   else if(state.tab === 'card') view.innerHTML = renderCard();
 
   renderScience();
-  updateCountdown();
   bindEvents();
+}
+
+function simulateAccept(){
+  if(state.cbSlot.status !== 'pending') return;
+  const p = getPlayerById(state.cbSlot.playerId);
+  state.cbSlot.status = 'confirmed';
+  saveState(); render();
+  showToast(`${p ? p.name.split(' ')[0] : 'Player'} accepted! You are 7 of 7.`);
 }
 
 function bindEvents(){
@@ -1062,71 +1219,82 @@ function bindEvents(){
   const btnHi = document.getElementById('btn-say-hi');
   if(btnHi){
     btnHi.onclick = () => {
+      const p = getPlayerById(state.cbSlot.playerId);
+      if(!p) return;
+      const first = p.name.split(' ')[0];
+      const existing = state.welcomeNotes[p.id] || `Hey ${first}! Glad you’re joining Thursday — see you at Voldsløkka!`;
       openModal(`
-        <div class="label">Warm welcome · New teammate</div>
-        <div class="t1" style="font-size:17px">Say hi to Henrik before Thursday</div>
-        <div class="t2">Research shows people appreciate a brief, friendly reach-out far more than we expect (Liu et al., 2023).</div>
-        <div class="chips">
-          <button type="button" class="chip" data-quick="Hey Henrik! Looking forward to playing Thursday — I’ll wear a green jacket by pitch 2.">Quick hello</button>
-          <button type="button" class="chip" data-quick="Welcome to Grünerløkka FK! We grab a quick coffee after the match if you want to join.">Invite to coffee</button>
+        <div class="label">Warm welcome</div>
+        <div class="t1" style="font-size:17px">Say hi to ${esc(first)} before Thursday</div>
+        <div class="t2">People tend to appreciate a quick hello more than we expect (Liu et al., 2023).</div>
+        <textarea id="hi-input" rows="3"></textarea>
+        <div class="modal-actions">
+          <button class="btn subtle" id="cancel-hi" type="button">Cancel</button>
+          <button class="btn" id="confirm-hi" type="button">Send hello</button>
         </div>
-        <textarea id="hi-input" rows="3" placeholder="Write a short welcome…">${state.welcomeMessage || 'Hey Henrik! Really glad you’re joining Thursday — see you at Voldsløkka!'}</textarea>
-        <button class="btn" id="confirm-hi">Send welcome message</button>
       `);
-      document.querySelectorAll('[data-quick]').forEach(c => {
-        c.onclick = () => { document.getElementById('hi-input').value = c.dataset.quick; };
-      });
+      document.getElementById('hi-input').value = existing;
+      document.getElementById('cancel-hi').onclick = closeModal;
       document.getElementById('confirm-hi').onclick = () => {
         const val = document.getElementById('hi-input').value.trim();
         if(!val) return;
-        state.welcomedHenrik = true;
-        state.welcomeMessage = val;
-        saveState();
-        closeModal();
-        render();
-        showToast('Welcome note sent to Henrik!');
+        state.welcomeNotes[p.id] = val;
+        saveState(); closeModal(); render();
+        showToast(`Welcome note sent to ${first}!`);
       };
     };
   }
+  const simAcc = document.getElementById('btn-sim-accept');
+  if(simAcc) simAcc.onclick = simulateAccept;
+  const goScout = document.getElementById('btn-go-scout');
+  if(goScout) goScout.onclick = () => { state.tab = 'scout'; state.scoutFilterPos = 'CB'; saveState(); render(); };
+
   const thYes = document.getElementById('btn-th-yes');
-  if(thYes) thYes.onclick = () => { state.thirdHalfGoing = true; saveState(); render(); showToast('Awesome — see you for the Third Half!'); };
+  if(thYes) thYes.onclick = () => { state.thirdHalfGoing = true; saveState(); render(); showToast('See you for the Third Half!'); };
   const thNo = document.getElementById('btn-th-no');
-  if(thNo) thNo.onclick = () => { state.thirdHalfGoing = false; saveState(); render(); showToast('No pressure — maybe next Thursday!'); };
-  const goSo = document.getElementById('go-shoutouts');
-  if(goSo) goSo.onclick = () => { state.tab = 'shoutouts'; saveState(); render(); };
+  if(thNo) thNo.onclick = () => { state.thirdHalfGoing = false; saveState(); render(); showToast('Maybe next Thursday!'); };
+  const goChat = document.getElementById('go-chat');
+  if(goChat) goChat.onclick = () => { state.tab = 'chat'; state.chatMode = 'thread'; saveState(); render(); };
 
   // Team
   document.querySelectorAll('[data-tmode]').forEach(b => {
     b.onclick = () => { state.teamMode = b.dataset.tmode; saveState(); render(); };
   });
-  document.querySelectorAll('[data-player]').forEach(b => {
+  document.querySelectorAll('[data-player-id]').forEach(b => {
     b.onclick = () => {
-      const p = TEAMMATES.find(t => t.name === b.dataset.player);
+      const p = getPlayerById(b.dataset.playerId);
       if(!p) return;
       openModal(`
         <div class="row">
-          <div class="avatar">${p.initials}</div>
+          <div class="avatar">${esc(p.initials)}</div>
           <div class="grow">
-            <div class="t1" style="font-size:17px">${p.name}</div>
-            <div class="t2">${p.pos} · Grünerløkka FK</div>
+            <div class="t1" style="font-size:17px">${esc(p.name)}</div>
+            <div class="t2">${esc(p.pos)} · Grünerløkka FK</div>
           </div>
         </div>
-        <div class="panel"><div class="label" style="margin-bottom:4px">Why I play</div><div class="t1" style="font-weight:500">${p.bio}</div></div>
-        <button class="btn" id="modal-close-p">Close</button>
+        <div class="panel">
+          <div class="label" style="margin-bottom:4px">Why I play</div>
+          <div class="t1" style="font-weight:500">${esc(p.bio)}</div>
+          <div class="t2" style="margin-top:6px"><b>Usually brings:</b> ${esc(p.brings || 'A smile')}</div>
+        </div>
+        <button class="btn" id="modal-close-p" type="button">Close</button>
       `);
       document.getElementById('modal-close-p').onclick = closeModal;
     };
   });
   const openSpot = document.getElementById('open-spot-btn');
   if(openSpot) openSpot.onclick = () => { state.tab = 'scout'; state.scoutFilterPos = 'CB'; saveState(); render(); };
+  const simAccTeam = document.getElementById('btn-sim-accept-team');
+  if(simAccTeam) simAccTeam.onclick = simulateAccept;
   const toggleSpot = document.getElementById('toggle-spot-btn');
   if(toggleSpot){
     toggleSpot.onclick = () => {
-      if(state.filledCbName){
-        state.filledCbName = '';
-        state.invitedScoutIds = state.invitedScoutIds.filter(id => id !== 'henrik');
+      if(state.cbSlot.status === 'confirmed'){
+        const droppedId = state.cbSlot.playerId;
+        state.cbSlot = { status: 'open', playerId: null };
+        state.invitedScoutIds = state.invitedScoutIds.filter(id => id !== droppedId);
         saveState(); render();
-        showToast('CB spot opened — tap Scout CB to invite someone.');
+        showToast('CB spot is now open — invite someone in Scout.');
       } else {
         state.tab = 'scout'; state.scoutFilterPos = 'CB'; saveState(); render();
       }
@@ -1135,20 +1303,28 @@ function bindEvents(){
   const btnShuffle = document.getElementById('btn-shuffle');
   if(btnShuffle){
     btnShuffle.onclick = () => {
-      // Shuffle within position pairs so teams remain balanced without skill ratings
-      const all = [...state.practiceBibs, ...state.practiceNoBibs];
-      const gks = all.filter(p => p.pos === 'GK');
-      const outfield = all.filter(p => p.pos !== 'GK');
-      for(let i = outfield.length - 1; i > 0; i--){
-        const j = Math.floor(Math.random() * (i + 1));
-        [outfield[i], outfield[j]] = [outfield[j], outfield[i]];
-      }
-      if(Math.random() > 0.5) gks.reverse();
-      state.practiceBibs = [...outfield.slice(0,4), gks[0]];
-      state.practiceNoBibs = [...outfield.slice(4,8), gks[1]];
+      // Split each position pair evenly (ST, CB, CM, GK), then place the two wingers (LM, RB) randomly
+      const pairs = [
+        [{pos:'ST', name:'Amir'}, {pos:'ST', name:'Ola'}],
+        [{pos:'CB', name:'Mats'}, {pos:'CB', name:'Henrik'}],
+        [{pos:'CM', name:'Erik'}, {pos:'CM', name:'Jonas'}],
+        [{pos:'RB', name:'Lea'}, {pos:'LM', name:'Sofie'}],
+        [{pos:'GK', name:'Ida'}, {pos:'GK', name:'Maja'}]
+      ];
+      const bibs = [];
+      const noBibs = [];
+      pairs.forEach(pair => {
+        if(Math.random() > 0.5){
+          bibs.push(pair[0]); noBibs.push(pair[1]);
+        } else {
+          bibs.push(pair[1]); noBibs.push(pair[0]);
+        }
+      });
+      state.practiceBibs = bibs;
+      state.practiceNoBibs = noBibs;
       state.shuffleCount += 1;
       saveState(); render();
-      showToast('Teams shuffled by position — fresh teammates!');
+      showToast('Teams shuffled evenly by position.');
     };
   }
 
@@ -1163,16 +1339,23 @@ function bindEvents(){
       const id = b.dataset.invite;
       const p = SCOUT_PLAYERS.find(x => x.id === id);
       if(!p) return;
+      if(state.cbSlot.playerId === id && state.cbSlot.status === 'confirmed'){
+        showToast(`${p.name} is already confirmed on the squad.`);
+        return;
+      }
       if(state.invitedScoutIds.includes(id)){
-        showToast(`Already invited ${p.name}!`);
+        showToast(`Invite already sent to ${p.name}.`);
         return;
       }
       state.invitedScoutIds.push(id);
-      if(!state.filledCbName && p.pos === 'CB'){
-        state.filledCbName = p.name.split(' ')[0] + ' · new';
+      if(state.cbSlot.status === 'open' && p.pos === 'CB'){
+        state.cbSlot = { status: 'pending', playerId: p.id };
+        saveState(); render();
+        showToast(`Invite sent to ${p.name} (pending reply).`);
+      } else {
+        saveState(); render();
+        showToast(`Friendly invite sent to ${p.name}!`);
       }
-      saveState(); render();
-      showToast(`Friendly invite sent to ${p.name}!`);
     };
   });
   const btnSelfOpen = document.getElementById('btn-self-open');
@@ -1180,17 +1363,62 @@ function bindEvents(){
     btnSelfOpen.onclick = () => {
       state.openToJoinSelf = !state.openToJoinSelf;
       saveState(); render();
-      showToast(state.openToJoinSelf ? 'You are now visible to nearby teams!' : 'Availability paused.');
+      showToast(state.openToJoinSelf ? 'You are now visible to nearby teams.' : 'Availability paused.');
     };
   }
 
-  // Shoutouts
-  let selectedTag = 'Made someone feel welcome';
+  // Chat
+  document.querySelectorAll('[data-cmode]').forEach(b => {
+    b.onclick = () => { state.chatMode = b.dataset.cmode; saveState(); render(); };
+  });
+  const btnPost = document.getElementById('btn-post');
+  if(btnPost){
+    btnPost.onclick = () => {
+      const val = document.getElementById('post-text').value.trim();
+      if(!val) return;
+      state.thread.unshift({ id: Date.now(), author: 'Jonas L.', time: 'Just now', text: val, replies: [] });
+      saveState(); render();
+      showToast('Posted to squad thread.');
+    };
+  }
+  document.querySelectorAll('[data-reply-id]').forEach(b => {
+    b.onclick = () => {
+      const postId = Number(b.dataset.replyId);
+      const post = state.thread.find(t => t.id === postId);
+      if(!post) return;
+      openModal(`
+        <div class="label">Reply to ${esc(post.author)}</div>
+        <div class="t2">“${esc(post.text)}”</div>
+        <textarea id="reply-input" rows="2" placeholder="Write a reply…"></textarea>
+        <div class="modal-actions">
+          <button class="btn subtle" id="cancel-reply" type="button">Cancel</button>
+          <button class="btn" id="confirm-reply" type="button">Reply</button>
+        </div>
+      `);
+      document.getElementById('cancel-reply').onclick = closeModal;
+      document.getElementById('confirm-reply').onclick = () => {
+        const val = document.getElementById('reply-input').value.trim();
+        if(!val) return;
+        post.replies.push({ author: 'Jonas L.', text: val });
+        saveState(); closeModal(); render();
+        showToast('Reply added.');
+      };
+    };
+  });
+
+  // Shoutouts (optional toggleable tag)
+  let selectedTag = '';
   document.querySelectorAll('[data-sotag]').forEach(b => {
     b.onclick = () => {
-      document.querySelectorAll('[data-sotag]').forEach(x => x.classList.remove('on'));
-      b.classList.add('on');
-      selectedTag = b.dataset.sotag;
+      const tag = b.dataset.sotag;
+      if(selectedTag === tag){
+        selectedTag = '';
+        b.classList.remove('on');
+      } else {
+        document.querySelectorAll('[data-sotag]').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        selectedTag = tag;
+      }
     };
   });
   const btnSendSo = document.getElementById('btn-send-so');
@@ -1199,7 +1427,7 @@ function bindEvents(){
       const to = document.getElementById('so-to').value;
       const text = document.getElementById('so-text').value.trim();
       if(!text){
-        showToast('Write a short note first — specific compliments land best!');
+        showToast('Write a short note first.');
         return;
       }
       state.shoutouts.unshift({
@@ -1210,6 +1438,10 @@ function bindEvents(){
         text,
         time: 'Just now'
       });
+      // Rotate next quiet suggestion
+      const rotation = ['Erik','Ida','Sofie','Amir','Mats'];
+      const nextIdx = (rotation.indexOf(state.suggestedShoutoutTo) + 1) % rotation.length;
+      state.suggestedShoutoutTo = rotation[nextIdx];
       saveState(); render();
       showToast(`Shoutout sent to ${to}!`);
     };
@@ -1220,17 +1452,31 @@ function bindEvents(){
   if(btnBio){
     btnBio.onclick = () => {
       openModal(`
-        <div class="label">Edit belonging profile</div>
+        <div class="label">Edit card</div>
         <div class="t1" style="font-size:17px">Why do you play?</div>
-        <textarea id="bio-input" rows="3">${state.myBio}</textarea>
-        <button class="btn" id="save-bio">Save</button>
+        <textarea id="bio-input" rows="3"></textarea>
+        <div class="modal-actions">
+          <button class="btn subtle" id="cancel-bio" type="button">Cancel</button>
+          <button class="btn" id="save-bio" type="button">Save</button>
+        </div>
       `);
+      document.getElementById('bio-input').value = state.myBio;
+      document.getElementById('cancel-bio').onclick = closeModal;
       document.getElementById('save-bio').onclick = () => {
         const v = document.getElementById('bio-input').value.trim();
-        if(v){ state.myBio = v; saveState(); closeModal(); render(); showToast('Profile updated!'); }
+        if(v){ state.myBio = v; saveState(); closeModal(); render(); showToast('Updated.'); }
       };
     };
   }
+  const resetMob = document.getElementById('reset-demo-mobile');
+  if(resetMob) resetMob.onclick = resetDemo;
+}
+
+function resetDemo(){
+  state = structuredClone(DEFAULT_STATE);
+  saveState();
+  render();
+  showToast('Demo reset.');
 }
 
 document.querySelectorAll('.tab-btn').forEach(b => {
@@ -1241,12 +1487,7 @@ document.querySelectorAll('.tab-btn').forEach(b => {
   });
 });
 
-document.getElementById('reset-demo').addEventListener('click', () => {
-  state = structuredClone(DEFAULT_STATE);
-  saveState();
-  render();
-  showToast('Demo state reset.');
-});
+document.getElementById('reset-demo').addEventListener('click', resetDemo);
 
 render();
 </script>
