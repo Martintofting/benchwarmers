@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Benchwarmers — Interactive Web App Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Benchwarmers">
+<meta name="theme-color" content="#F7F7F8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Benchwarmers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
 <style>
@@ -427,14 +433,16 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
 .mobile-footer-links{display:none;gap:8px;margin-top:4px}
 
 @media (max-width: 880px){
-  body{padding:0;background:var(--screen)}
+  body{padding:0;background:var(--screen);overscroll-behavior-y:none}
   .stage{display:block;max-width:none}
   .guide{display:none}
   .phone-shell{
-    width:100%;height:100vh;border-radius:0;padding:0;box-shadow:none;background:var(--screen);
+    width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--screen);
   }
   .phone-shell::before, .statusbar{display:none}
   .screen{border-radius:0}
+  .app-scroll{padding-top:calc(12px + env(safe-area-inset-top))}
+  .tabs{height:auto;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
   .mobile-footer-links{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
