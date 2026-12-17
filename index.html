@@ -9,24 +9,23 @@
 <style>
 :root{
   --bg:#FFFFFF;
-  --soft:#F4F7F5;
-  --ink:#0E1A14;
-  --muted:#516259;
-  --faint:#6A7B72;
-  --line:#E0E8E3;
+  --soft:#F7F7F8;
+  --ink:#111315;
+  --muted:#5E646A;
+  --faint:var(--muted);
+  --line:#E5E7EB;
   --brand:#0B7D4B;
   --brand-ink:#075C37;
   --brand-soft:#E7F5ED;
-  --gold:#E6BE45;
-  --gold-ink:#3A2C05;
+
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-padding-top:68px}
 body{
   font-family:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   background:var(--bg);color:var(--ink);
   line-height:1.55;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+
 }
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
@@ -43,7 +42,7 @@ header{
   font-weight:900;font-size:18px;letter-spacing:.03em;color:var(--brand);
 }
 .brand .shield{
-  width:20px;height:26px;background:var(--gold);
+  width:20px;height:26px;background:var(--brand);
   clip-path:polygon(14% 2%,32% 6%,68% 6%,86% 2%,100% 10%,100% 76%,50% 100%,0 76%,0 10%);
 }
 .nav-links{display:flex;align-items:center;gap:24px}
@@ -61,93 +60,66 @@ header{
 .btn.outline:hover{border-color:var(--brand);color:var(--brand)}
 .btn.sm{padding:9px 14px;font-size:13px;border-radius:10px;white-space:nowrap}
 
-.hero{padding:68px 0 76px;background:linear-gradient(180deg,#F5F9F6 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)}
+.hero{padding:92px 0;background:white;border-bottom:1px solid var(--line)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-.eyebrow{
-  display:block;
-  font-size:13px;font-weight:650;letter-spacing:normal;text-transform:none;
-  color:var(--brand-ink);background:none;
-  padding:0;border-radius:0;margin-bottom:10px;
-}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:850;letter-spacing:-.03em;margin-bottom:18px}
-h1 em{font-style:normal;color:var(--brand)}
+.eyebrow,.card-tag{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:12px}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.07;font-weight:650;letter-spacing:-.045em;margin-bottom:22px;text-wrap:balance}
+h1 em{font-style:normal}
 .hero-lede{font-size:18.5px;color:var(--muted);max-width:46ch;margin-bottom:26px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
 .hero-note{margin-top:16px;font-size:13.5px;color:var(--faint)}
 
-.hero-card{
-  background:#FFFFFF;border:1px solid var(--line);border-radius:16px;
-  padding:22px;box-shadow:none;
-  display:grid;gap:12px;min-width:0;
-}
-.hc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.hc-pill{font-size:12px;font-weight:600;background:none;color:var(--brand-ink);padding:0;border-radius:0}
-.hc-quote{
-  background:var(--soft);border-radius:12px;padding:14px 15px;
-  border-left:0;font-size:14.5px;line-height:1.45;
-}
-.hc-quote footer{margin-top:7px;font-size:12px;color:var(--muted);font-weight:650}
-.hc-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hc-stat{background:var(--soft);border-radius:14px;padding:12px}
-.hc-stat b{display:block;font-size:14px;color:var(--ink)}
-.hc-stat span{font-size:12px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
-.example-cap{font-size:11.5px;color:var(--faint);text-align:right}
+.hero-card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,2.5vw,32px);min-width:0}
+.hc-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.hc-pill,.hc-quote footer,.hc-stat span,.example-cap{font:400 13px/1.5 Archivo,system-ui,sans-serif;color:var(--muted)}
+.hc-quote{font:22px/1.36 Georgia,serif;padding:24px 0}
+.hc-quote footer{margin-top:10px}
+.hc-stat{border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+.hc-stat span,.example-cap{display:block}
+.example-cap{margin-top:10px;font-size:12px}
 
 section{padding:68px 0}
-section.tinted{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#pilot{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec-head{max-width:660px;margin-bottom:38px}
-.sec-head h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin-top:8px;margin-bottom:12px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;font-weight:650;letter-spacing:-.025em;margin-top:8px;margin-bottom:12px}
 .sec-head p{font-size:16.5px;color:var(--muted)}
 
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{
-  background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:22px;
-  display:flex;flex-direction:column;gap:10px;min-width:0;
-}
-.card-tag{
-  font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--brand);
-}
-.card h3{font-size:20px;font-weight:800;letter-spacing:-.015em}
-.card p{font-size:15px;color:var(--muted);line-height:1.55}
-.card .cite{
-  margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
-  font-size:12.5px;color:var(--faint);font-weight:600;
-}
+.grid-2,.grid-3{border-bottom:1px solid var(--line)}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.card{border-top:1px solid var(--line);padding:28px 0}
+.grid-2 .card{display:grid;grid-template-columns:30% 1fr;column-gap:5%}
+.grid-2 .card-tag{grid-row:1 / 4;font-variant-numeric:tabular-nums}
+.card h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--muted)}
+.cite{margin-top:14px;font-size:13px;color:var(--muted)}
+.cmp-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{width:100%;min-width:600px;border-collapse:collapse;font-size:15px}
+th,td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+th:nth-child(2),td.dim{color:var(--muted)}
+.us{color:var(--ink);font-weight:550}
 
-.cmp-wrap{
-  background:#FFFFFF;border:1px solid var(--line);border-radius:20px;
-  overflow-x:auto;-webkit-overflow-scrolling:touch;
-}
-table{width:100%;min-width:540px;border-collapse:collapse;font-size:14.5px}
-th, td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{background:var(--soft);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-th.us{color:var(--brand-ink);background:var(--brand-soft)}
-td.dim{color:var(--faint)}
-td.us{font-weight:650;color:var(--ink);background:#FAFDFB}
 .scroll-hint{display:none;font-size:12px;color:var(--faint);margin-top:8px}
 
 .waitlist-box{
-  background:var(--ink);color:#FFFFFF;border-radius:24px;padding:38px;
+
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;
 }
-.waitlist-box h2{font-size:clamp(26px,3.2vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
-.waitlist-box p{color:rgba(255,255,255,.8);font-size:15.5px}
+.waitlist-box h2{font-size:clamp(26px,3.2vw,34px);line-height:1.12;font-weight:650;letter-spacing:-.02em;margin-bottom:12px}
+.waitlist-box p{color:var(--muted);font-size:15.5px}
 .wl-form{
-  background:#FFFFFF;color:var(--ink);border-radius:18px;padding:22px;
+
   display:grid;gap:12px;min-width:0;width:100%;
 }
 .wl-form label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--ink);min-width:0}
 .wl-form input, .wl-form select{
   width:100%;max-width:100%;min-width:0;
   font-family:inherit;font-size:14.5px;padding:10px 12px;
-  border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
+  border-radius:10px;border:1.5px solid var(--line);background:white;color:var(--ink);
 }
 .wl-form input:focus, .wl-form select:focus{outline:none;border-color:var(--brand);background:#FFFFFF}
 .wl-success{
-  display:none;background:var(--brand-soft);color:var(--brand-ink);
+  display:none;overflow-wrap:anywhere;background:var(--brand-soft);color:var(--brand-ink);
   border-radius:12px;padding:14px;font-size:13.5px;font-weight:600;line-height:1.45;
 }
 .wl-success.show{display:block}
@@ -164,15 +136,22 @@ footer.site-foot{
   section{padding:48px 0}
   .hero-grid, .grid-2, .grid-3, .waitlist-box{grid-template-columns:1fr}
   .nav-links{display:none}
-  .waitlist-box{padding:24px 18px}
-  .hc-mini-grid{grid-template-columns:1fr}
+  .grid-2 .card{display:block}
+  .grid-3{gap:0}
+  .brand{font-size:15px;letter-spacing:0}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
   .scroll-hint{display:block}
+  .cta-row .btn{width:100%}
+  .btn.sm{padding:8px 10px}
+  .shield{display:none}
 }
 .football-art{z-index:-1;pointer-events:none;stroke:#0B7D4B;fill:none;stroke-linejoin:round}
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .football-art{position:absolute}
 .football-field{width:min(38vw,540px);left:-17vw;top:-8%;transform:rotate(-18deg);opacity:.04}
-.stadium{width:min(33vw,480px);right:-8vw;bottom:-4%;opacity:.065}
+.stadium{width:min(33vw,480px);right:-8vw;bottom:-4%;opacity:.05}
 @media(max-width:860px){.football-field{display:none}.stadium{width:64vw;opacity:.045}}
 </style>
 </head>
@@ -243,28 +222,28 @@ footer.site-foot{
 
     <div class="grid-2">
       <div class="card">
-        <span class="card-tag">1 · Scouting</span>
+        <span class="card-tag">01 · Scouting</span>
         <h3>Find someone who is free nearby</h3>
         <p>Short a player for Thursday 7-a-side? Search nearby people who marked themselves “Open to join.” The list sorts by Thursday availability first, then distance. Profiles show a short bio and a note from a past teammate.</p>
         <div class="cite">Inspired by: Epley &amp; Schroeder (2014); Eisenberger (2012)</div>
       </div>
 
       <div class="card">
-        <span class="card-tag">2 · Warm Welcome</span>
+        <span class="card-tag">02 · Warm welcome</span>
         <h3>A quick hello before kick-off</h3>
         <p>A calm countdown shows when the next match starts. When a newcomer joins the lineup, Benchwarmers nudges existing players to send a short hello before Thursday so walking onto a new pitch feels easier.</p>
         <div class="cite">Inspired by: Liu et al. (2023); Mochon, Norton, &amp; Ariely (2008)</div>
       </div>
 
       <div class="card">
-        <span class="card-tag">3 · Match Chat &amp; Shoutouts</span>
+        <span class="card-tag">03 · Match chat &amp; shoutouts</span>
         <h3>Banter about the game, plus real thanks</h3>
         <p>Players get a plain match thread (no like counts) to joke about Thursday’s game, plus open Shoutouts instead of MVP voting. Each week the app quietly suggests one teammate to write to so nobody is left out.</p>
         <div class="cite">Inspired by: Boothby &amp; Bohns (2021); Class 4 Prolific study</div>
       </div>
 
       <div class="card">
-        <span class="card-tag">4 · Practice Shuffle &amp; Third Half</span>
+        <span class="card-tag">04 · Practice shuffle &amp; third half</span>
         <h3>Mix the teams, stay 15 minutes after</h3>
         <p>One tap splits each position pair evenly (goalkeepers, strikers, defenders, midfielders) and places the two wide players randomly. After the whistle, a quick check-in shows who is staying 15 minutes for coffee.</p>
         <div class="cite">Inspired by: Baumeister &amp; Leary (1995); Jose et al. (2012)</div>
@@ -338,12 +317,12 @@ footer.site-foot{
         <p>Humans need frequent, positive contact within ongoing relationships. A weekly squad plus 15 minutes of coffee afterward is built for that rhythm.</p>
       </div>
       <div class="card">
-        <span class="card-tag">Motivation &amp; Rank</span>
+        <span class="card-tag">Motivation &amp; rank</span>
         <h3>Ryan &amp; Deci (2000)</h3>
         <p>External rewards can crowd out intrinsic enjoyment under certain conditions. Boyce et al. (2010) also found income rank predicted life satisfaction better than income itself—so I skip ratings.</p>
       </div>
       <div class="card">
-        <span class="card-tag">Movement &amp; Outdoors</span>
+        <span class="card-tag">Movement &amp; outdoors</span>
         <h3>Barton &amp; Pretty (2010)</h3>
         <p>Brief exercise can lift mood (Hansen et al., 2001), and exercising in green outdoor spaces adds mental-health benefits. Active play may also encourage absorption and reduce mind-wandering (Killingsworth &amp; Gilbert, 2010).</p>
       </div>
@@ -355,11 +334,11 @@ footer.site-foot{
   <div class="wrap">
     <div class="waitlist-box">
       <div>
-        <span class="eyebrow" style="background:rgba(230,190,69,.2);color:var(--gold)">Planned Feasibility Pilot · Spring 2027</span>
+        <span class="eyebrow">Planned Feasibility Pilot · Spring 2027</span>
         <h2>Six squads, eight weeks, one question: do people come back?</h2>
         <p>I’m planning a small feasibility pilot with 6–10 casual 7-a-side squads around Voldsløkka and BI Nydalen. Success test: at least half of the newcomers return for a third match.</p>
-        <p style="margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.72)">
-          Local demo signups saved in this browser: <strong style="color:#FFFFFF" id="wl-count">0</strong>
+        <p style="margin-top:14px;font-size:13.5px;color:var(--muted)">
+          Local demo signups saved in this browser: <strong style="color:var(--ink)" id="wl-count">0</strong>
         </p>
       </div>
 
