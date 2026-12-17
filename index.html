@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchwarmers — Amateur Football Built for Belonging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --soft:#F4F7F5;
+  --ink:#0E1A14;
+  --muted:#516259;
+  --faint:#6A7B72;
+  --line:#E0E8E3;
+  --brand:#0B7D4B;
+  --brand-ink:#075C37;
+  --brand-soft:#E7F5ED;
+  --gold:#E6BE45;
+  --gold-ink:#3A2C05;
+  --gold-soft:#FDF6DD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  font-weight:900;font-size:19px;letter-spacing:.03em;color:var(--brand);
+}
+.brand .shield{
+  width:21px;height:27px;background:var(--gold);
+  clip-path:polygon(14% 2%,32% 6%,68% 6%,86% 2%,100% 10%,100% 76%,50% 100%,0 76%,0 10%);
+}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:14.5px}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-weight:700;font-size:15px;text-decoration:none;
+  padding:12px 22px;border-radius:12px;border:0;cursor:pointer;
+  background:var(--brand);color:#FFFFFF;transition:background .15s, transform .08s;
+}
+.btn:hover{background:var(--brand-ink)}
+.btn:active{transform:scale(.99)}
+.btn.outline{background:#FFFFFF;color:var(--ink);border:1.5px solid var(--line)}
+.btn.outline:hover{border-color:var(--brand);color:var(--brand)}
+.btn.sm{padding:9px 16px;font-size:13.5px;border-radius:10px}
+
+/* Hero */
+.hero{padding:76px 0 84px;background:linear-gradient(180deg,#F5F9F6 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--brand-ink);background:var(--brand-soft);
+  padding:6px 12px;border-radius:999px;margin-bottom:18px;
+}
+h1{font-size:clamp(38px,5.2vw,58px);line-height:1.05;font-weight:850;letter-spacing:-.03em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero-lede{font-size:19px;color:var(--muted);max-width:46ch;margin-bottom:28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:13.5px;color:var(--faint)}
+
+/* Hero visual card */
+.hero-card{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:26px;
+  padding:24px;box-shadow:0 24px 60px -24px rgba(14,26,20,.16);
+  display:grid;gap:14px;
+}
+.hc-head{display:flex;justify-content:space-between;align-items:center}
+.hc-pill{font-size:11.5px;font-weight:750;background:var(--brand-soft);color:var(--brand-ink);padding:4px 10px;border-radius:999px}
+.hc-quote{
+  background:var(--soft);border-radius:16px;padding:15px 16px;
+  border-left:4px solid var(--brand);font-size:15px;line-height:1.45;
+}
+.hc-quote footer{margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:650}
+.hc-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hc-stat{background:var(--soft);border-radius:14px;padding:12px 14px}
+.hc-stat b{display:block;font-size:15px;color:var(--ink)}
+.hc-stat span{font-size:12.5px;color:var(--muted)}
+
+/* Sections */
+section{padding:76px 0}
+section.tinted{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:660px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin-top:10px;margin-bottom:12px}
+.sec-head p{font-size:17px;color:var(--muted)}
+
+/* Feature grid */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.card-tag{
+  font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--brand);
+}
+.card h3{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.card p{font-size:15px;color:var(--muted);line-height:1.55}
+.card .cite{
+  margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);font-weight:600;
+}
+
+/* Comparison table */
+.cmp-wrap{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th, td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+th.us{color:var(--brand-ink);background:var(--brand-soft)}
+td.dim{color:var(--faint)}
+td.us{font-weight:650;color:var(--ink);background:#FAFDFB}
+
+/* Waitlist */
+.waitlist-box{
+  background:var(--ink);color:#FFFFFF;border-radius:26px;padding:42px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+.waitlist-box h2{font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.waitlist-box p{color:rgba(255,255,255,.78);font-size:16px}
+.wl-form{
+  background:#FFFFFF;color:var(--ink);border-radius:18px;padding:24px;
+  display:grid;gap:12px;
+}
+.wl-form label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--ink)}
+.wl-form input, .wl-form select{
+  font-family:inherit;font-size:14.5px;padding:10px 12px;
+  border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
+}
+.wl-form input:focus, .wl-form select:focus{outline:none;border-color:var(--brand);background:#FFFFFF}
+.wl-success{
+  display:none;background:var(--brand-soft);color:var(--brand-ink);
+  border-radius:14px;padding:16px;font-size:14.5px;font-weight:650;line-height:1.45;
+}
+.wl-success.show{display:block}
+
+footer.site-foot{
+  padding:32px 0;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--faint);
+}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width: 860px){
+  .hero-grid, .grid-2, .grid-3, .waitlist-box{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .waitlist-box{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="shield"></span>BENCHWARMERS</a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#science">The science</a>
+      <a href="#difference">Why no ratings</a>
+      <a href="#pilot">Oslo Pilot</a>
+    </nav>
+    <a class="btn sm" href="./app/">Try Interactive Prototype</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">ELE3922 · Science of Well-Being Project</span>
+      <h1>Amateur football, built for <em>belonging</em>, not ranking.</h1>
+      <p class="hero-lede">
+        Benchwarmers keeps the fun of building a real-life squad — without skill ratings, leaderboards, or awkward group-chat silence. Built to turn casual weekly football into lasting community.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="./app/">Launch Working Web App</a>
+        <a class="btn outline" href="#pilot">Join Oslo Spring Pilot</a>
+      </div>
+      <p class="hero-note">Designed for 18–35s in Oslo who miss playing casually · Grounded in positive psychology &amp; behavioral science.</p>
+    </div>
+
+    <div class="hero-card" aria-label="Product highlights">
+      <div class="hc-head">
+        <strong style="font-size:15px">Grünerløkka FK · Thu 19:00</strong>
+        <span class="hc-pill">✓ 7 of 7 confirmed</span>
+      </div>
+      <div class="hc-quote">
+        “Thank you for saying hi before my first match — made showing up alone way less intimidating.”
+        <footer>Teammate Shoutout · Henrik N. → Jonas L.</footer>
+      </div>
+      <div class="hc-mini-grid">
+        <div class="hc-stat">
+          <b>Zero skill ratings</b>
+          <span>Cards show who you are, never an OVR score.</span>
+        </div>
+        <div class="hc-stat">
+          <b>The Third Half</b>
+          <span>One-tap 15 min post-match coffee check-in.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Human-first features</span>
+      <h2>Designed around what happens between people, not on a scoreboard.</h2>
+      <p>After early feedback warned against over-gamifying football, Benchwarmers focuses on four relational rituals that lower social friction and build real friendships.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag">1 · Scouting for Teammates</span>
+        <h3>Sorted by availability, never by skill</h3>
+        <p>Short a player for Thursday 7-a-side? Search nearby people who marked themselves “Open to join.” Profiles show availability, neighborhood, and a kind note from past teammates — never ratings.</p>
+        <div class="cite">Science: Epley &amp; Schroeder (2014); Eisenberger (2012)</div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">2 · Warm Welcome &amp; Anticipation</span>
+        <h3>A countdown to look forward to — and a friendly hello</h3>
+        <p>A live countdown turns Thursday night into a weekly anchor. When a newcomer joins the lineup, Benchwarmers nudges teammates to send a quick “Say hi” before kick-off.</p>
+        <div class="cite">Science: Liu et al. (2023); Mochon, Norton, &amp; Ariely (2008)</div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">3 · Post-Match Shoutouts</span>
+        <h3>Genuine compliments instead of MVP trophies</h3>
+        <p>Rather than zero-sum MVP voting, any player can send a specific thank-you or Fair Play shoutout after the whistle. Compliments live on your Belonging Card as a lasting reminder of community.</p>
+        <div class="cite">Science: Boothby &amp; Bohns (2021); Emmons &amp; McCullough (2003); Ryan &amp; Deci (2000)</div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">4 · Practice Shuffle &amp; The Third Half</span>
+        <h3>Mix cliques on the pitch, stay 15 minutes after</h3>
+        <p>One tap shuffles practice teams strictly by position so everyone plays with everyone. After the game, a low-pressure “Third Half” check-in makes grabbing a quick coffee or chat effortless.</p>
+        <div class="cite">Science: Baumeister &amp; Leary (1995); Jose et al. (2012); Barton &amp; Pretty (2010)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tinted" id="difference">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Intentional anti-gamification</span>
+      <h2>Why Benchwarmers deliberately removes ratings and badges.</h2>
+      <p>Performance apps turn casual hobbies into status competitions. Research in well-being science explains why that backfires — and what works instead.</p>
+    </div>
+
+    <div class="cmp-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Design choice</th>
+            <th>Typical performance apps</th>
+            <th class="us">Benchwarmers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Player profile</strong></td>
+            <td class="dim">OVR 74 rating, attribute bars, city rank #1,284</td>
+            <td class="us">Belonging Card: position, club, “Why I play” bio &amp; teammate notes</td>
+          </tr>
+          <tr>
+            <td><strong>Post-match moment</strong></td>
+            <td class="dim">One MVP winner, goal/assist leaderboards, locked badges</td>
+            <td class="us">Open Shoutouts: anyone can thank or appreciate any teammate</td>
+          </tr>
+          <tr>
+            <td><strong>Finding players</strong></td>
+            <td class="dim">Filtered by skill tier or win rate</td>
+            <td class="us">Sorted by time availability and proximity — welcoming newcomers</td>
+          </tr>
+          <tr>
+            <td><strong>Practice sessions</strong></td>
+            <td class="dim">Captains pick friends; awkward last picks</td>
+            <td class="us">One-tap position shuffle so cliques mix naturally</td>
+          </tr>
+          <tr>
+            <td><strong>After the whistle</strong></td>
+            <td class="dim">Log stats and head straight back to screens</td>
+            <td class="us">“The Third Half” — 15-minute low-pressure coffee &amp; chat check-in</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="science">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Evidence-based architecture</span>
+      <h2>Built directly on the science of well-being.</h2>
+      <p>Every screen in Benchwarmers translates peer-reviewed findings from ELE3922 into a concrete behavioral design choice.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag">Relatedness &amp; Belonging</span>
+        <h3>Baumeister &amp; Leary (1995)</h3>
+        <p>Humans have a fundamental need for frequent, positive interactions within ongoing relationships — exactly what a recurring weekly squad provides.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Intrinsic Motivation</span>
+        <h3>Ryan &amp; Deci (2000)</h3>
+        <p>Autonomy, competence, and relatedness fuel intrinsic joy, whereas extrinsic performance rewards and rankings crowd out enjoyment (Lepper et al., 2005; Boyce et al., 2010).</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Green Exercise &amp; Flow</span>
+        <h3>Barton &amp; Pretty (2010)</h3>
+        <p>Outdoor physical activity lifts mood rapidly (Hansen et al., 2001), while active team play induces flow and halts unhappy mind-wandering (Killingsworth &amp; Gilbert, 2010).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tinted" id="pilot">
+  <div class="wrap">
+    <div class="waitlist-box">
+      <div>
+        <span class="eyebrow" style="background:rgba(230,190,69,.2);color:var(--gold)">Oslo Pilot · Spring 2027</span>
+        <h2>Bring Benchwarmers to your pitch.</h2>
+        <p>We are piloting Benchwarmers with 6–10 casual 7-a-side squads around Voldsløkka, BI Nydalen, and Grünerløkka. Sign up as a team organizer or as an individual “Open to join.”</p>
+        <p style="margin-top:14px;font-size:14px;color:rgba(255,255,255,.72)">
+          <strong style="color:#FFFFFF">Recruiting our first 6–10 casual squads</strong> in Oslo for Spring 2027 (prototype waitlist — <span id="wl-count">0</span> local demo signups in this browser).
+        </p>
+      </div>
+
+      <form class="wl-form" id="wl-form">
+        <label>
+          Your name
+          <input type="text" id="wl-name" required placeholder="e.g. Henrik Nilsen">
+        </label>
+        <label>
+          Email
+          <input type="email" id="wl-email" required placeholder="name@example.com">
+        </label>
+        <label>
+          How do you want to join?
+          <select id="wl-role">
+            <option value="open">Individual — Open to join a friendly team</option>
+            <option value="captain">Team organizer — Bringing a casual squad</option>
+            <option value="partner">Student organization / BI Athletics partner</option>
+          </select>
+        </label>
+        <label>
+          Preferred Oslo area
+          <input type="text" id="wl-area" placeholder="e.g. Voldsløkka, Nydalen, Grünerløkka">
+        </label>
+        <button class="btn" type="submit">Join the Oslo Pilot Waitlist</button>
+        <div class="wl-success" id="wl-success"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span><strong>Benchwarmers</strong> · Final Project, ELE3922 The Science of Well-Being, Happiness, and Success (BI Norwegian Business School, Autumn 2026)</span>
+    <span>Created by Martin Tofting-Sørli · <a href="./app/" style="color:var(--brand);font-weight:700;text-decoration:none">Interactive Prototype →</a></span>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('wl-form');
+const success = document.getElementById('wl-success');
+const countEl = document.getElementById('wl-count');
+
+let signups = [];
+try { signups = JSON.parse(localStorage.getItem('benchwarmers_waitlist') || '[]'); } catch {}
+countEl.textContent = String(signups.length);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('wl-name').value.trim();
+  const email = document.getElementById('wl-email').value.trim();
+  const role = document.getElementById('wl-role').value;
+  const area = document.getElementById('wl-area').value.trim() || 'Oslo';
+  if(!name || !email) return;
+
+  signups.push({name, email, role, area, ts: new Date().toISOString()});
+  try { localStorage.setItem('benchwarmers_waitlist', JSON.stringify(signups)); } catch {}
+  countEl.textContent = String(signups.length);
+
+  success.innerHTML = `✓ You’re on the list, <strong>${name}</strong>! We’ll reach out before the Spring 2027 pilot in ${area}. In the meantime, <a href="./app/" style="color:var(--brand-ink);text-decoration:underline">try the live web-app prototype</a>.`;
+  success.classList.add('show');
+  form.reset();
+});
+</script>
+</body>
+</html>

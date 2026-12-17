@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benchwarmers — Interactive Web App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF2EE;
+  --surface:#FFFFFF;
+  --screen:#F5F7F6;
+  --ink:#0E1A14;
+  --muted:#52635A;
+  --faint:#6B7B72;
+  --line:#DDE5E0;
+  --brand:#0B7D4B;
+  --brand-ink:#075C37;
+  --brand-soft:#E6F4EC;
+  --gold:#E6BE45;
+  --gold-deep:#B48A1C;
+  --gold-ink:#3A2C05;
+  --gold-soft:#FDF6DD;
+  --pitch:#1D7A47;
+  --pitch-line:rgba(255,255,255,.55);
+  --warm:#FFF3E6;
+  --warm-ink:#8A450A;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:28px 20px;
+  gap:36px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Desktop framing */
+.stage{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:36px;
+  max-width:1060px;
+  width:100%;
+}
+.phone-shell{
+  width:396px;
+  height:820px;
+  border-radius:54px;
+  background:#0E1210;
+  padding:12px;
+  position:relative;
+  flex:none;
+  box-shadow:0 32px 70px -24px rgba(14,26,20,.38), 0 12px 24px -12px rgba(14,26,20,.22);
+}
+.phone-shell::before{
+  content:"";
+  position:absolute;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:108px;
+  height:28px;
+  border-radius:18px;
+  background:#0E1210;
+  z-index:20;
+}
+.screen{
+  width:100%;
+  height:100%;
+  border-radius:44px;
+  background:var(--screen);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.statusbar{
+  height:48px;
+  flex:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  padding:0 28px 6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--screen);
+  z-index:10;
+}
+.app-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:6px 16px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scrollbar-width:thin;
+}
+.app-scroll::-webkit-scrollbar{width:5px}
+.app-scroll::-webkit-scrollbar-thumb{background:#CFD9D3;border-radius:999px}
+
+/* Bottom nav */
+.tabs{
+  height:74px;
+  flex:none;
+  background:#FFFFFF;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:8px 6px 10px;
+  z-index:15;
+}
+.tab-btn{
+  border:0;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-family:inherit;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--faint);
+  cursor:pointer;
+  border-radius:10px;
+  transition:color .15s, background .15s;
+}
+.tab-btn svg{width:21px;height:21px;stroke-width:2}
+.tab-btn.active{color:var(--brand)}
+.tab-btn:hover{background:var(--screen)}
+
+/* Common UI */
+.apphead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:4px 2px 2px;
+}
+.apphead h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.apphead .sub{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand-ink);
+  display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;
+}
+.avatar.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.avatar.warm{background:var(--warm);color:var(--warm-ink)}
+.panel{
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:14px;
+  border:1px solid rgba(14,26,20,.05);
+  box-shadow:0 1px 2px rgba(14,26,20,.04);
+}
+.label{
+  font-size:11px;font-weight:800;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.t1{font-weight:700;font-size:14.5px;line-height:1.25}
+.t2{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.btn{
+  border:0;
+  width:100%;
+  background:var(--brand);
+  color:#FFFFFF;
+  border-radius:12px;
+  font-family:inherit;
+  font-weight:700;
+  font-size:14px;
+  padding:11px 14px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:transform .08s, background .15s;
+}
+.btn:hover{background:var(--brand-ink)}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:var(--brand-soft);color:var(--brand-ink)}
+.btn.ghost:hover{background:#D5ECDF}
+.btn.subtle{background:var(--screen);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:7px 11px;font-size:12px;border-radius:999px}
+.btn svg{width:16px;height:16px}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;
+  padding:6px 11px;border-radius:999px;
+  background:#FFFFFF;color:var(--ink);
+  border:1px solid var(--line);
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .15s;
+}
+.chip.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.chip.brand{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand-soft)}
+.chip.gold{background:var(--gold-soft);color:var(--gold-ink);border-color:#F0DC9A}
+.chip svg{width:13px;height:13px}
+
+/* Countdown */
+.countdown{
+  background:var(--ink);
+  color:#FFFFFF;
+  border-radius:18px;
+  padding:15px 16px;
+}
+.cd-top{display:flex;justify-content:space-between;align-items:center}
+.cd-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cd-badge{font-size:11px;font-weight:700;background:rgba(230,190,69,.2);color:var(--gold);padding:3px 9px;border-radius:999px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd-box{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 0;text-align:center}
+.cd-box b{display:block;font-size:24px;font-weight:850;color:var(--gold);line-height:1.05;font-variant-numeric:tabular-nums}
+.cd-box span{font-size:10.5px;color:rgba(255,255,255,.7);font-weight:600}
+.cd-meta{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.88);font-weight:600}
+.cd-meta svg{width:14px;height:14px;flex:none}
+
+/* Pitch */
+.pitch{
+  position:relative;
+  border-radius:16px;
+  background:var(--pitch);
+  height:316px;
+  overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 28px,transparent 28px 56px);
+}
+.pitch .ln{position:absolute;border:1.8px solid var(--pitch-line);pointer-events:none}
+.pl{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:0;background:none;cursor:pointer;font-family:inherit;
+}
+.pl .dot{
+  width:36px;height:36px;border-radius:50%;
+  background:#FFFFFF;color:var(--ink);
+  display:grid;place-items:center;
+  font-weight:800;font-size:11.5px;
+  box-shadow:0 3px 6px rgba(0,0,0,.25);
+  transition:transform .12s;
+}
+.pl:hover .dot{transform:scale(1.08)}
+.pl .nm{
+  font-size:10.5px;font-weight:700;color:#FFFFFF;
+  background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;white-space:nowrap;
+}
+.pl.empty .dot{background:transparent;border:2px dashed #FFFFFF;color:#FFFFFF;box-shadow:none}
+.pl.empty .nm{background:var(--gold);color:var(--gold-ink)}
+.pl.new .nm{background:var(--gold);color:var(--gold-ink)}
+
+/* Segmented control */
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:#E3EAE5;padding:4px;border-radius:12px;
+}
+.seg button{
+  border:0;background:transparent;font-family:inherit;
+  font-size:13px;font-weight:700;color:var(--muted);
+  padding:8px;border-radius:9px;cursor:pointer;
+}
+.seg button.active{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 3px rgba(14,26,20,.1)}
+
+/* Practice teams */
+.teams-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team-box{background:#FFFFFF;border-radius:14px;padding:11px;border:1px solid var(--line)}
+.team-box.bibs{background:var(--warm);border-color:#F5DEC4}
+.th{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;margin-bottom:8px}
+.bib-sq{width:14px;height:14px;border-radius:4px;background:#E88320}
+.bib-sq.white{background:#FFFFFF;border:2px solid #C5D0C9}
+.prow{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 0}
+.pdot{
+  width:26px;height:20px;border-radius:5px;
+  background:var(--brand-soft);color:var(--brand-ink);
+  font-size:10px;font-weight:800;display:grid;place-items:center;flex:none;
+}
+
+/* Belonging Card */
+.fcard{
+  position:relative;margin:2px auto;width:224px;height:296px;
+  color:var(--gold-ink);padding:26px 24px;
+  filter:drop-shadow(0 8px 14px rgba(90,64,6,.26));
+}
+.fcard > .shape{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fcard > *:not(.shape){position:relative;z-index:1}
+.fcard .pos{font-size:40px;font-weight:900;font-stretch:82%;line-height:1}
+.fcard .club{font-size:11px;font-weight:800;letter-spacing:.04em;margin-top:5px;text-transform:uppercase;max-width:86px;line-height:1.25}
+.fcard .ph{position:absolute;right:20px;top:24px;width:96px;height:106px;color:rgba(58,44,5,.48)}
+.fcard .name{
+  position:absolute;left:0;right:0;top:154px;text-align:center;
+  font-size:26px;font-weight:900;font-stretch:86%;letter-spacing:.02em;
+  border-top:2px solid rgba(58,44,5,.3);margin:0 26px;padding-top:8px;
+}
+.fcard .facts{
+  position:absolute;left:34px;right:26px;top:204px;
+  display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;
+  font-size:12px;font-weight:650;
+}
+.fcard .facts b{font-weight:900;margin-right:3px}
+.no-rating-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0 auto;font-size:11.5px;font-weight:700;
+  color:var(--brand-ink);background:var(--brand-soft);
+  padding:5px 11px;border-radius:999px;
+}
+
+/* Shoutout items */
+.quote-card{
+  background:#FFFFFF;border-radius:14px;padding:12px 13px;
+  border:1px solid var(--line);border-left:4px solid var(--brand);
+}
+.quote-card .q-text{font-size:13.5px;line-height:1.4;color:var(--ink);font-weight:500}
+.quote-card .q-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:600;
+}
+.tag-pill{
+  font-size:10.5px;font-weight:750;
+  background:var(--brand-soft);color:var(--brand-ink);
+  padding:2px 8px;border-radius:999px;
+}
+
+/* Inputs */
+textarea, input[type="text"], select{
+  width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);
+  background:var(--screen);border:1.5px solid var(--line);
+  border-radius:11px;padding:9px 11px;outline:none;
+  transition:border-color .15s;
+}
+textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand);background:#FFFFFF}
+
+/* Toast */
+.toast{
+  position:absolute;left:16px;right:16px;bottom:86px;
+  background:var(--ink);color:#FFFFFF;
+  padding:11px 14px;border-radius:13px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 10px 24px rgba(14,26,20,.28);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .2s, transform .2s;z-index:40;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Modal inside phone */
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(14,26,20,.45);
+  display:none;align-items:flex-end;z-index:35;
+}
+.modal-backdrop.open{display:flex}
+.modal-sheet{
+  width:100%;background:#FFFFFF;border-radius:24px 24px 0 0;
+  padding:18px 18px 24px;display:flex;flex-direction:column;gap:12px;
+  max-height:78%;overflow-y:auto;
+}
+
+/* Companion desktop guide panel */
+.guide{
+  flex:1;
+  max-width:560px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding-top:8px;
+}
+.brand-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.wordmark{
+  display:flex;align-items:center;gap:10px;
+  font-weight:900;font-size:20px;color:var(--brand);letter-spacing:.03em;
+}
+.wordmark .shield{
+  width:22px;height:28px;background:var(--gold);
+  clip-path:polygon(14% 2%,32% 6%,68% 6%,86% 2%,100% 10%,100% 76%,50% 100%,0 76%,0 10%);
+}
+.guide-card{
+  background:#FFFFFF;border-radius:20px;padding:22px 24px;
+  border:1px solid var(--line);box-shadow:0 4px 18px rgba(14,26,20,.05);
+}
+.guide-card h2{font-size:20px;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.guide-card p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.sci-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--brand-ink);background:var(--brand-soft);
+  padding:4px 10px;border-radius:999px;margin-bottom:10px;
+}
+.sci-list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.sci-list li{
+  background:var(--screen);border-radius:12px;padding:11px 13px;
+  font-size:13.5px;line-height:1.45;border-left:3px solid var(--brand);
+}
+.sci-list li b{color:var(--ink)}
+.try-list{display:grid;gap:8px;margin-top:10px}
+.try-item{
+  display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);font-weight:600;
+}
+.try-num{
+  width:22px;height:22px;border-radius:50%;background:var(--brand);color:#FFFFFF;
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none;
+}
+.guide-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.guide-links a, .guide-links button{
+  font-family:inherit;font-size:13px;font-weight:700;text-decoration:none;
+  padding:9px 14px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line);background:#FFFFFF;color:var(--ink);
+}
+.guide-links a.primary{background:var(--brand);color:#FFFFFF;border-color:var(--brand)}
+
+@media (max-width: 880px){
+  body{padding:0;background:var(--screen)}
+  .stage{display:block;max-width:none}
+  .guide{display:none}
+  .phone-shell{
+    width:100%;height:100vh;border-radius:0;padding:0;box-shadow:none;background:var(--screen);
+  }
+  .phone-shell::before, .statusbar{display:none}
+  .screen{border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- INTERACTIVE PHONE PROTOTYPE -->
+  <div class="phone-shell" aria-label="Benchwarmers interactive mobile prototype">
+    <div class="screen">
+      <div class="statusbar">
+        <span id="clock">19:42</span>
+        <span>5G · Oslo</span>
+      </div>
+
+      <main class="app-scroll" id="app-view"></main>
+
+      <nav class="tabs" aria-label="App navigation">
+        <button class="tab-btn active" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          Home
+        </button>
+        <button class="tab-btn" data-tab="team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team
+        </button>
+        <button class="tab-btn" data-tab="scout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Scout
+        </button>
+        <button class="tab-btn" data-tab="shoutouts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Shoutouts
+        </button>
+        <button class="tab-btn" data-tab="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>
+          My Card
+        </button>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="modal-backdrop" id="modal">
+        <div class="modal-sheet" id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPANION SCIENCE & WALKTHROUGH PANEL (DESKTOP) -->
+  <aside class="guide">
+    <div class="brand-bar">
+      <div class="wordmark"><span class="shield"></span>BENCHWARMERS</div>
+      <span class="chip brand">ELE3922 Working Prototype</span>
+    </div>
+
+    <div class="guide-card" id="science-panel"></div>
+
+    <div class="guide-card">
+      <span class="sci-badge">Interactive Walkthrough</span>
+      <h2>Things to try in the prototype</h2>
+      <div class="try-list">
+        <div class="try-item"><span class="try-num">1</span><span>Send a warm "Say Hi" welcome to Henrik (new player) on <b>Home</b> and join the Third Half.</span></div>
+        <div class="try-item"><span class="try-num">2</span><span>Open <b>Team → Practice</b> and tap <b>Shuffle teams</b> to mix players across friend cliques.</span></div>
+        <div class="try-item"><span class="try-num">3</span><span>Go to <b>Scout</b>, filter by availability, and invite a teammate to fill the open CB spot.</span></div>
+        <div class="try-item"><span class="try-num">4</span><span>Open <b>Shoutouts</b> to write a genuine post-match compliment (no MVP rankings or scores).</span></div>
+        <div class="try-item"><span class="try-num">5</span><span>View <b>My Card</b> to see a belonging-first player card — zero skill ratings, pure teammate notes.</span></div>
+      </div>
+    </div>
+
+    <div class="guide-links">
+      <a class="primary" href="../">Open Landing Page &amp; Waitlist</a>
+      <button id="reset-demo" type="button">Reset Demo State</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+const DEFAULT_STATE = {
+  tab: 'home',
+  teamMode: 'match', // 'match' | 'practice'
+  welcomedHenrik: false,
+  welcomeMessage: '',
+  thirdHalfGoing: true,
+  thirdHalfList: ['Sofie', 'Mats', 'Henrik (new)', 'Ida'],
+  openToJoinSelf: false,
+  scoutFilterPos: 'ALL',
+  scoutOnlyThu: true,
+  invitedScoutIds: ['henrik'],
+  filledCbName: 'Henrik · new',
+  shuffleCount: 0,
+  practiceBibs: [
+    {pos:'ST', name:'Amir'},
+    {pos:'CB', name:'Mats'},
+    {pos:'RB', name:'Lea'},
+    {pos:'CM', name:'Erik'},
+    {pos:'GK', name:'Ida'}
+  ],
+  practiceNoBibs: [
+    {pos:'LM', name:'Sofie'},
+    {pos:'CB', name:'Henrik'},
+    {pos:'CM', name:'Jonas'},
+    {pos:'ST', name:'Ola'},
+    {pos:'GK', name:'Maja'}
+  ],
+  myBio: 'Best hour of my week. Here for good passes, fresh air, and post-match coffee.',
+  shoutouts: [
+    {
+      id: 1,
+      to: 'Jonas L.',
+      from: 'Sofie',
+      tag: 'Made someone feel welcome',
+      text: 'Always passes to the new guy and keeps the mood light even when we are down.',
+      time: 'Last Thursday'
+    },
+    {
+      id: 2,
+      to: 'Mats',
+      from: 'Amir',
+      tag: 'Pure Fair Play',
+      text: 'Checked in on the opponent who slipped and helped him up right away. Class act.',
+      time: 'Last Thursday'
+    },
+    {
+      id: 3,
+      to: 'Jonas L.',
+      from: 'Henrik N.',
+      tag: 'Warm welcome',
+      text: 'Thank you for saying hi before my first match — made showing up alone way less intimidating.',
+      time: '2 weeks ago'
+    }
+  ]
+};
+
+const SCOUT_PLAYERS = [
+  {
+    id: 'henrik',
+    initials: 'HN',
+    name: 'Henrik N.',
+    pos: 'CB',
+    dist: '1.2 km',
+    thu: true,
+    avail: 'Mon, Thu · 18–22',
+    bio: 'New in Oslo this autumn. Miss casual 7-a-side with good people.',
+    note: '“Super easygoing and always encourages teammates.”'
+  },
+  {
+    id: 'lea',
+    initials: 'LA',
+    name: 'Lea A.',
+    pos: 'CB',
+    dist: '2.0 km',
+    thu: true,
+    avail: 'Tue, Thu · after 17',
+    bio: 'Plays for the fresh air and laughs. Happy to jump in on short notice.',
+    note: '“Brought thermoses of tea after a rainy Tuesday game.”'
+  },
+  {
+    id: 'ola',
+    initials: 'OK',
+    name: 'Ola K.',
+    pos: 'CM',
+    dist: '2.4 km',
+    thu: true,
+    avail: 'Thu, Sat · all day',
+    bio: 'Haven’t played since high school, looking for a friendly squad.',
+    note: '“Zero ego, huge smile the whole match.”'
+  },
+  {
+    id: 'maja',
+    initials: 'MV',
+    name: 'Maja V.',
+    pos: 'GK',
+    dist: '2.9 km',
+    thu: false,
+    avail: 'Wed, Sun · 19–21',
+    bio: 'Actually enjoys playing keeper! Always up for post-match coffee.',
+    note: '“Kept everyone laughing from the goal line.”'
+  },
+  {
+    id: 'tarik',
+    initials: 'TM',
+    name: 'Tarik M.',
+    pos: 'ST',
+    dist: '1.6 km',
+    thu: true,
+    avail: 'Thu, Fri · 18–21',
+    bio: 'Student at BI Nydalen. Wants an excuse to get off screens.',
+    note: '“Great energy and passes instead of hogging the ball.”'
+  }
+];
+
+const TEAMMATES = [
+  {name:'Amir', pos:'ST', initials:'AM', bio:'Plays to clear his head after lectures.'},
+  {name:'Sofie', pos:'LM', initials:'SO', bio:'Organizes the post-match coffee runs.'},
+  {name:'Jonas L.', pos:'CM', initials:'JL', bio:'Best hour of my week.'},
+  {name:'Erik', pos:'RM', initials:'ER', bio:'Still thinks he is 19 on the wing.'},
+  {name:'Mats', pos:'CB', initials:'MA', bio:'First to help anyone up after a tackle.'},
+  {name:'Henrik N.', pos:'CB', initials:'HN', bio:'New in Oslo, joining his first match!'},
+  {name:'Ida', pos:'GK', initials:'ID', bio:'Unbeatable morale from the back.'}
+];
+
+const SCIENCE_BY_TAB = {
+  home: {
+    badge: 'Home · Anticipation, Reaching Out & Third Half',
+    title: 'Turning a match into a weekly anchor of belonging',
+    desc: 'Instead of passive scrolling, Home builds positive anticipation for an upcoming real-world gathering, lowers the friction to welcome a newcomer, and normalizes staying 15 minutes afterward to talk.',
+    points: [
+      '<b>Regular rituals beat the hedonic treadmill:</b> Mochon, Norton, & Ariely (2008) show that recurring weekly exercise and social gatherings create sustained boosts in well-being.',
+      '<b>Reaching out matters more than we think:</b> Liu et al. (2023) and Epley & Schroeder (2014) find people systematically underestimate how warmly a simple hello is received.',
+      '<b>Savoring together:</b> The Third Half check-in extends positive emotion after the match (Jose et al., 2012) and converts casual play into real relationships (Baumeister & Leary, 1995).'
+    ]
+  },
+  team: {
+    badge: 'Team · Green Exercise, Flow & Anti-Clique Shuffling',
+    title: 'Shared play without status hierarchies',
+    desc: 'Match mode keeps the fun of seeing your squad on a pitch, while Practice Shuffle mixes teams strictly by position — never by skill rating — so everyone plays with everyone.',
+    points: [
+      '<b>Outdoor exercise lifts mood fast:</b> Hansen et al. (2001) and Barton & Pretty (2010) demonstrate rapid mood and mental-health gains from short bouts of outdoor “green exercise.”',
+      '<b>Present-moment absorption (Flow):</b> Team play keeps attention locked in the moment, countering unhappy mind-wandering (Killingsworth & Gilbert, 2010; Csikszentmihalyi, 2004).',
+      '<b>Reducing social friction:</b> One-tap shuffling removes awkward team-picking and connects weak ties across the squad (Iyengar & Lepper, 2000; Fowler & Christakis, 2008).'
+    ]
+  },
+  scout: {
+    badge: 'Scouting · Sorted by Availability, Never by Skill',
+    title: 'Scouting for teammates, not talent',
+    desc: 'When a team is short a player, Benchwarmers connects them with nearby people who are free and open to join. Sorting by availability removes performance anxiety and welcomes newcomers to a city.',
+    points: [
+      '<b>Mistakenly seeking solitude:</b> Epley & Schroeder (2014) show that interacting with strangers boosts well-being far more than people predict.',
+      '<b>Countering social disconnection:</b> Eisenberger (2012) documents the deep psychological cost of exclusion; “Open to join” creates an explicit invitation into a community.',
+      '<b>No rank comparison:</b> Replacing skill scores with availability and teammate notes avoids status-driven dissatisfaction (Boyce et al., 2010).'
+    ]
+  },
+  shoutouts: {
+    badge: 'Shoutouts · Gratitude & Compliments (No MVP Ranking)',
+    title: 'Peer appreciation instead of zero-sum awards',
+    desc: 'Based on instructor feedback to tone down gamification, we replaced competitive MVP voting with open, non-ranked Shoutouts: any player can thank or compliment any teammate after a game.',
+    points: [
+      '<b>Underestimating compliments:</b> Boothby & Bohns (2021) show givers underestimate how much a genuine compliment lifts the recipient’s mood.',
+      '<b>Gratitude & generosity:</b> Expressing appreciation benefits both giver and receiver (Emmons & McCullough, 2003; Park et al., 2017) and builds social resources (Fredrickson, 2001).',
+      '<b>Protecting intrinsic motivation:</b> Dropping MVP trophies and leaderboards prevents extrinsic rewards from crowding out joy (Ryan & Deci, 2000; Lepper et al., 2005).'
+    ]
+  },
+  card: {
+    badge: 'My Card · Identity & Belonging Without Ratings',
+    title: 'Keeping the football charm, stripping the comparison',
+    desc: 'Inspired by FIFA cards so amateur players genuinely want to use the app — but deliberately stripped of OVR scores, goal counters, and leaderboards. Your card holds your story and the kind words teammates wrote about you.',
+    points: [
+      '<b>Rank hurts life satisfaction:</b> Boyce, Brown, & Moore (2010) show relative rank drives dissatisfaction; removing ratings protects enjoyment.',
+      '<b>Intrinsic vs. extrinsic goals:</b> Focusing on relatedness and meaning rather than status metrics aligns with Self-Determination Theory (Ryan & Deci, 2000; Nickerson et al., 2003).',
+      '<b>Savoring archive:</b> Re-reading genuine teammate shoutouts lets players savor social warmth long after match day (Jose et al., 2012).'
+    ]
+  }
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('benchwarmers_v2_state');
+    if(!raw) return structuredClone(DEFAULT_STATE);
+    return {...structuredClone(DEFAULT_STATE), ...JSON.parse(raw)};
+  }catch{
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+let state = loadState();
+function saveState(){
+  try{ localStorage.setItem('benchwarmers_v2_state', JSON.stringify(state)); }catch{}
+}
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function openModal(html){
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if(e.target.id === 'modal') closeModal();
+});
+
+// Live countdown target: 2 days, 1 hr, 32 min from load
+const MATCH_TARGET = Date.now() + ((2*24*60 + 1*60 + 32)*60)*1000;
+function updateCountdown(){
+  const diff = Math.max(0, MATCH_TARGET - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const elD = document.getElementById('cd-d');
+  if(elD){
+    elD.textContent = String(d);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+}
+setInterval(updateCountdown, 1000);
+
+function renderScience(){
+  const info = SCIENCE_BY_TAB[state.tab];
+  document.getElementById('science-panel').innerHTML = `
+    <span class="sci-badge">${info.badge}</span>
+    <h2>${info.title}</h2>
+    <p>${info.desc}</p>
+    <ul class="sci-list">${info.points.map(p => `<li>${p}</li>`).join('')}</ul>
+  `;
+}
+
+function renderHome(){
+  const stayingCount = state.thirdHalfList.length + (state.thirdHalfGoing ? 1 : 0);
+  const stayingNames = state.thirdHalfGoing
+    ? ['You', ...state.thirdHalfList].join(', ')
+    : state.thirdHalfList.join(', ');
+
+  return `
+    <div class="apphead">
+      <div>
+        <h1>Next match</h1>
+        <div class="sub">Grünerløkka FK · Friendly 7-a-side</div>
+      </div>
+      <div class="avatar">GF</div>
+    </div>
+
+    <div class="countdown">
+      <div class="cd-top">
+        <span class="cd-label">Kick-off in</span>
+        <span class="cd-badge">7 of 7 confirmed</span>
+      </div>
+      <div class="cd-grid">
+        <div class="cd-box"><b id="cd-d">2</b><span>days</span></div>
+        <div class="cd-box"><b id="cd-h">01</b><span>hrs</span></div>
+        <div class="cd-box"><b id="cd-m">32</b><span>min</span></div>
+        <div class="cd-box"><b id="cd-s">00</b><span>sec</span></div>
+      </div>
+      <div class="cd-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Voldsløkka Pitch 2 · Thu 19:00 · vs Torshov United
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="label">Warm welcome</span>
+        <span class="tag-pill">New teammate</span>
+      </div>
+      <div class="row">
+        <div class="avatar gold">HN</div>
+        <div class="grow">
+          <div class="t1">Henrik’s first match</div>
+          <div class="t2">${state.welcomedHenrik ? `You wrote: “${state.welcomeMessage}”` : 'Just moved to Oslo. A quick hello makes showing up easy.'}</div>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn ${state.welcomedHenrik ? 'ghost' : ''}" id="btn-say-hi">
+          ${state.welcomedHenrik ? '✓ Welcome note sent (edit)' : 'Send Henrik a quick hello'}
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <span class="label">The Third Half</span>
+        <span class="tag-pill">${stayingCount} staying</span>
+      </div>
+      <div class="t1">15 min coffee &amp; chat after the whistle</div>
+      <div class="t2" style="margin-top:4px">Going: ${stayingNames}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <button class="btn ${state.thirdHalfGoing ? '' : 'subtle'}" id="btn-th-yes">
+          ${state.thirdHalfGoing ? '✓ I’m staying' : 'Count me in'}
+        </button>
+        <button class="btn ${!state.thirdHalfGoing ? '' : 'subtle'}" id="btn-th-no">
+          Maybe next time
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="label">Latest teammate shoutout</span>
+        <button class="btn sm ghost" id="go-shoutouts">See all</button>
+      </div>
+      <div class="t1" style="font-weight:600;font-size:13.5px;line-height:1.4">“${state.shoutouts[0].text}”</div>
+      <div class="t2" style="margin-top:6px">From <b>${state.shoutouts[0].from}</b> to <b>${state.shoutouts[0].to}</b> · ${state.shoutouts[0].tag}</div>
+    </div>
+  `;
+}
+
+function renderTeam(){
+  const matchHtml = `
+    <div class="pitch">
+      <div class="ln" style="inset:10px;border-radius:6px"></div>
+      <div class="ln" style="left:10px;right:10px;top:50%;border-width:1.8px 0 0 0"></div>
+      <div class="ln" style="left:50%;top:50%;width:72px;height:72px;border-radius:50%;transform:translate(-50%,-50%)"></div>
+      <div class="ln" style="left:50%;bottom:10px;width:130px;height:46px;transform:translateX(-50%);border-bottom:0"></div>
+      <button class="pl" style="left:50%;top:16%" data-player="Amir"><span class="dot">ST</span><span class="nm">Amir</span></button>
+      <button class="pl" style="left:21%;top:38%" data-player="Sofie"><span class="dot">LM</span><span class="nm">Sofie</span></button>
+      <button class="pl" style="left:50%;top:43%" data-player="Jonas L."><span class="dot">CM</span><span class="nm">Jonas</span></button>
+      <button class="pl" style="left:79%;top:38%" data-player="Erik"><span class="dot">RM</span><span class="nm">Erik</span></button>
+      <button class="pl" style="left:29%;top:66%" data-player="Mats"><span class="dot">CB</span><span class="nm">Mats</span></button>
+      ${state.filledCbName
+        ? `<button class="pl new" style="left:71%;top:66%" data-player="Henrik N."><span class="dot">CB</span><span class="nm">${state.filledCbName}</span></button>`
+        : `<button class="pl empty" style="left:71%;top:66%" id="open-spot-btn"><span class="dot">CB</span><span class="nm">Open spot</span></button>`
+      }
+      <button class="pl" style="left:50%;top:86%" data-player="Ida"><span class="dot">GK</span><span class="nm">Ida</span></button>
+    </div>
+
+    <div class="panel row">
+      <div class="grow">
+        <div class="t1">${state.filledCbName ? '7 of 7 confirmed' : '6 of 7 confirmed'}</div>
+        <div class="t2">${state.filledCbName ? 'Tap any player on the pitch to view their bio.' : 'Need one centre back for Thursday 19:00.'}</div>
+      </div>
+      <button class="btn sm ghost" id="toggle-spot-btn">${state.filledCbName ? 'Simulate drop-out' : 'Scout CB'}</button>
+    </div>
+  `;
+
+  const pairA = state.practiceBibs[0].name;
+  const pairB = state.practiceBibs[2].name;
+  const practiceHtml = `
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+      <div class="t1">Tuesday Practice · 10 going</div>
+      <div class="t2">Mixed randomly by position only — never by skill. Play with everyone, no score to protect.</div>
+      <button class="btn" id="btn-shuffle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Shuffle teams ${state.shuffleCount > 0 ? `(mix #${state.shuffleCount + 1})` : ''}
+      </button>
+    </div>
+
+    <div class="teams-grid">
+      <div class="team-box bibs">
+        <div class="th"><span class="bib-sq"></span>Bibs</div>
+        ${state.practiceBibs.map(p => `<div class="prow"><span class="pdot">${p.pos}</span>${p.name}</div>`).join('')}
+      </div>
+      <div class="team-box">
+        <div class="th"><span class="bib-sq white"></span>No bibs</div>
+        ${state.practiceNoBibs.map(p => `<div class="prow"><span class="pdot">${p.pos}</span>${p.name}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel row">
+      <div class="avatar">✨</div>
+      <div class="grow">
+        <div class="t1">Fresh pairing</div>
+        <div class="t2">${pairA} and ${pairB} are teamed up together this session.</div>
+      </div>
+    </div>
+  `;
+
+  return `
+    <div class="apphead">
+      <div>
+        <h1>Grünerløkka FK</h1>
+        <div class="sub">Voldsløkka · Casual amateur squad</div>
+      </div>
+    </div>
+    <div class="seg">
+      <button class="${state.teamMode === 'match' ? 'active' : ''}" data-tmode="match">Match Lineup</button>
+      <button class="${state.teamMode === 'practice' ? 'active' : ''}" data-tmode="practice">Practice Shuffle</button>
+    </div>
+    ${state.teamMode === 'match' ? matchHtml : practiceHtml}
+  `;
+}
+
+function renderScout(){
+  const filtered = SCOUT_PLAYERS.filter(p => {
+    if(state.scoutFilterPos !== 'ALL' && p.pos !== state.scoutFilterPos) return false;
+    if(state.scoutOnlyThu && !p.thu) return false;
+    return true;
+  });
+
+  return `
+    <div class="apphead">
+      <div>
+        <h1>Scouting</h1>
+        <div class="sub">Find teammates by availability — never by skill</div>
+      </div>
+    </div>
+
+    <div class="chips">
+      ${['ALL','CB','CM','ST','GK'].map(pos => `
+        <button class="chip ${state.scoutFilterPos === pos ? 'on' : ''}" data-pos="${pos}">${pos === 'ALL' ? 'All positions' : pos}</button>
+      `).join('')}
+      <button class="chip ${state.scoutOnlyThu ? 'brand' : ''}" id="toggle-thu">
+        ${state.scoutOnlyThu ? '✓ Free Thu 19:00' : 'Any day'}
+      </button>
+    </div>
+
+    <div class="label">${filtered.length} players nearby · sorted by availability</div>
+
+    ${filtered.map(p => {
+      const invited = state.invitedScoutIds.includes(p.id);
+      return `
+        <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+          <div class="row">
+            <div class="avatar">${p.initials}</div>
+            <div class="grow">
+              <div class="t1">${p.name} <span style="font-weight:600;color:var(--brand);font-size:12.5px">· ${p.pos}</span></div>
+              <div class="t2">${p.dist} · Free: ${p.avail}</div>
+            </div>
+            <button class="btn sm ${invited ? 'ghost' : ''}" data-invite="${p.id}">
+              ${invited ? '✓ Invited' : 'Invite'}
+            </button>
+          </div>
+          <div class="t2" style="color:var(--ink)">${p.bio}</div>
+          <div style="font-size:12px;color:var(--brand-ink);background:var(--brand-soft);padding:6px 9px;border-radius:9px">
+            Teammate note: ${p.note}
+          </div>
+        </div>
+      `;
+    }).join('')}
+
+    <button class="btn ${state.openToJoinSelf ? '' : 'ghost'}" id="btn-self-open">
+      ${state.openToJoinSelf ? '✓ You are listed as Open to join nearby' : 'Mark myself open to join nearby teams'}
+    </button>
+  `;
+}
+
+function renderShoutouts(){
+  return `
+    <div class="apphead">
+      <div>
+        <h1>Shoutouts</h1>
+        <div class="sub">Post-match appreciation · No rankings, no MVP</div>
+      </div>
+    </div>
+
+    <div class="panel" style="display:flex;flex-direction:column;gap:9px">
+      <div class="label">Appreciate a teammate</div>
+      <select id="so-to">
+        ${TEAMMATES.filter(t => t.name !== 'Jonas L.').map(t => `<option value="${t.name}">${t.name} (${t.pos})</option>`).join('')}
+      </select>
+      <div class="chips" id="so-tags">
+        ${['Made someone feel welcome','Great energy','Pure Fair Play','Always passes'].map((tag, i) => `
+          <button type="button" class="chip ${i === 0 ? 'on' : ''}" data-sotag="${tag}">${tag}</button>
+        `).join('')}
+      </div>
+      <textarea id="so-text" rows="2" placeholder="Write one specific thing you appreciated today…"></textarea>
+      <button class="btn" id="btn-send-so">Send shoutout</button>
+    </div>
+
+    <div class="label">Team appreciation wall (${state.shoutouts.length})</div>
+    ${state.shoutouts.map(s => `
+      <div class="quote-card">
+        <div class="q-text">“${s.text}”</div>
+        <div class="q-meta">
+          <span><b>${s.from}</b> → <b>${s.to}</b></span>
+          <span class="tag-pill">${s.tag}</span>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderCard(){
+  const myNotes = state.shoutouts.filter(s => s.to === 'Jonas L.');
+  return `
+    <div class="apphead">
+      <div>
+        <h1>My card</h1>
+        <div class="sub">Belonging profile · Season 2026</div>
+      </div>
+      <div class="avatar">JL</div>
+    </div>
+
+    <div class="fcard">
+      <svg class="shape" viewBox="0 0 236 322" aria-hidden="true">
+        <path d="M30 6 Q52 14 74 6 L162 6 Q184 14 206 6 L230 30 L230 246 Q230 264 210 276 L132 314 Q118 321 104 314 L26 276 Q6 264 6 246 L6 30 Z" fill="#E6BE45" stroke="#B48A1C" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M34 16 Q54 23 75 16 L161 16 Q182 23 202 16 L220 34 L220 242 Q220 257 203 267 L130 303 Q118 309 106 303 L33 267 Q16 257 16 242 L16 34 Z" fill="none" stroke="rgba(58,44,5,.32)" stroke-width="1.5"/>
+      </svg>
+      <div class="pos">CM</div>
+      <div class="club">Grünerløkka FK</div>
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      </div>
+      <div class="name">JONAS L.</div>
+      <div class="facts">
+        <span><b>24</b>years</span>
+        <span><b>182</b>cm</span>
+        <span><b>R</b>foot</span>
+        <span><b>#7</b>shirt</span>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <span class="no-rating-pill">✓ Zero skill ratings · Zero leaderboards</span>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <span class="label">Why I play</span>
+        <button class="btn sm ghost" id="btn-edit-bio">Edit</button>
+      </div>
+      <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.45">${state.myBio}</div>
+    </div>
+
+    <div class="label">Words from teammates (${myNotes.length})</div>
+    ${myNotes.map(n => `
+      <div class="quote-card">
+        <div class="q-text">“${n.text}”</div>
+        <div class="q-meta">
+          <span>From <b>${n.from}</b> · ${n.time}</span>
+          <span class="tag-pill">${n.tag}</span>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function render(){
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === state.tab);
+  });
+
+  const view = document.getElementById('app-view');
+  if(state.tab === 'home') view.innerHTML = renderHome();
+  else if(state.tab === 'team') view.innerHTML = renderTeam();
+  else if(state.tab === 'scout') view.innerHTML = renderScout();
+  else if(state.tab === 'shoutouts') view.innerHTML = renderShoutouts();
+  else if(state.tab === 'card') view.innerHTML = renderCard();
+
+  renderScience();
+  updateCountdown();
+  bindEvents();
+}
+
+function bindEvents(){
+  // Home
+  const btnHi = document.getElementById('btn-say-hi');
+  if(btnHi){
+    btnHi.onclick = () => {
+      openModal(`
+        <div class="label">Warm welcome · New teammate</div>
+        <div class="t1" style="font-size:17px">Say hi to Henrik before Thursday</div>
+        <div class="t2">Research shows people appreciate a brief, friendly reach-out far more than we expect (Liu et al., 2023).</div>
+        <div class="chips">
+          <button type="button" class="chip" data-quick="Hey Henrik! Looking forward to playing Thursday — I’ll wear a green jacket by pitch 2.">Quick hello</button>
+          <button type="button" class="chip" data-quick="Welcome to Grünerløkka FK! We grab a quick coffee after the match if you want to join.">Invite to coffee</button>
+        </div>
+        <textarea id="hi-input" rows="3" placeholder="Write a short welcome…">${state.welcomeMessage || 'Hey Henrik! Really glad you’re joining Thursday — see you at Voldsløkka!'}</textarea>
+        <button class="btn" id="confirm-hi">Send welcome message</button>
+      `);
+      document.querySelectorAll('[data-quick]').forEach(c => {
+        c.onclick = () => { document.getElementById('hi-input').value = c.dataset.quick; };
+      });
+      document.getElementById('confirm-hi').onclick = () => {
+        const val = document.getElementById('hi-input').value.trim();
+        if(!val) return;
+        state.welcomedHenrik = true;
+        state.welcomeMessage = val;
+        saveState();
+        closeModal();
+        render();
+        showToast('Welcome note sent to Henrik!');
+      };
+    };
+  }
+  const thYes = document.getElementById('btn-th-yes');
+  if(thYes) thYes.onclick = () => { state.thirdHalfGoing = true; saveState(); render(); showToast('Awesome — see you for the Third Half!'); };
+  const thNo = document.getElementById('btn-th-no');
+  if(thNo) thNo.onclick = () => { state.thirdHalfGoing = false; saveState(); render(); showToast('No pressure — maybe next Thursday!'); };
+  const goSo = document.getElementById('go-shoutouts');
+  if(goSo) goSo.onclick = () => { state.tab = 'shoutouts'; saveState(); render(); };
+
+  // Team
+  document.querySelectorAll('[data-tmode]').forEach(b => {
+    b.onclick = () => { state.teamMode = b.dataset.tmode; saveState(); render(); };
+  });
+  document.querySelectorAll('[data-player]').forEach(b => {
+    b.onclick = () => {
+      const p = TEAMMATES.find(t => t.name === b.dataset.player);
+      if(!p) return;
+      openModal(`
+        <div class="row">
+          <div class="avatar">${p.initials}</div>
+          <div class="grow">
+            <div class="t1" style="font-size:17px">${p.name}</div>
+            <div class="t2">${p.pos} · Grünerløkka FK</div>
+          </div>
+        </div>
+        <div class="panel"><div class="label" style="margin-bottom:4px">Why I play</div><div class="t1" style="font-weight:500">${p.bio}</div></div>
+        <button class="btn" id="modal-close-p">Close</button>
+      `);
+      document.getElementById('modal-close-p').onclick = closeModal;
+    };
+  });
+  const openSpot = document.getElementById('open-spot-btn');
+  if(openSpot) openSpot.onclick = () => { state.tab = 'scout'; state.scoutFilterPos = 'CB'; saveState(); render(); };
+  const toggleSpot = document.getElementById('toggle-spot-btn');
+  if(toggleSpot){
+    toggleSpot.onclick = () => {
+      if(state.filledCbName){
+        state.filledCbName = '';
+        state.invitedScoutIds = state.invitedScoutIds.filter(id => id !== 'henrik');
+        saveState(); render();
+        showToast('CB spot opened — tap Scout CB to invite someone.');
+      } else {
+        state.tab = 'scout'; state.scoutFilterPos = 'CB'; saveState(); render();
+      }
+    };
+  }
+  const btnShuffle = document.getElementById('btn-shuffle');
+  if(btnShuffle){
+    btnShuffle.onclick = () => {
+      // Shuffle within position pairs so teams remain balanced without skill ratings
+      const all = [...state.practiceBibs, ...state.practiceNoBibs];
+      const gks = all.filter(p => p.pos === 'GK');
+      const outfield = all.filter(p => p.pos !== 'GK');
+      for(let i = outfield.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [outfield[i], outfield[j]] = [outfield[j], outfield[i]];
+      }
+      if(Math.random() > 0.5) gks.reverse();
+      state.practiceBibs = [...outfield.slice(0,4), gks[0]];
+      state.practiceNoBibs = [...outfield.slice(4,8), gks[1]];
+      state.shuffleCount += 1;
+      saveState(); render();
+      showToast('Teams shuffled by position — fresh teammates!');
+    };
+  }
+
+  // Scout
+  document.querySelectorAll('[data-pos]').forEach(b => {
+    b.onclick = () => { state.scoutFilterPos = b.dataset.pos; saveState(); render(); };
+  });
+  const toggleThu = document.getElementById('toggle-thu');
+  if(toggleThu) toggleThu.onclick = () => { state.scoutOnlyThu = !state.scoutOnlyThu; saveState(); render(); };
+  document.querySelectorAll('[data-invite]').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.invite;
+      const p = SCOUT_PLAYERS.find(x => x.id === id);
+      if(!p) return;
+      if(state.invitedScoutIds.includes(id)){
+        showToast(`Already invited ${p.name}!`);
+        return;
+      }
+      state.invitedScoutIds.push(id);
+      if(!state.filledCbName && p.pos === 'CB'){
+        state.filledCbName = p.name.split(' ')[0] + ' · new';
+      }
+      saveState(); render();
+      showToast(`Friendly invite sent to ${p.name}!`);
+    };
+  });
+  const btnSelfOpen = document.getElementById('btn-self-open');
+  if(btnSelfOpen){
+    btnSelfOpen.onclick = () => {
+      state.openToJoinSelf = !state.openToJoinSelf;
+      saveState(); render();
+      showToast(state.openToJoinSelf ? 'You are now visible to nearby teams!' : 'Availability paused.');
+    };
+  }
+
+  // Shoutouts
+  let selectedTag = 'Made someone feel welcome';
+  document.querySelectorAll('[data-sotag]').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('[data-sotag]').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      selectedTag = b.dataset.sotag;
+    };
+  });
+  const btnSendSo = document.getElementById('btn-send-so');
+  if(btnSendSo){
+    btnSendSo.onclick = () => {
+      const to = document.getElementById('so-to').value;
+      const text = document.getElementById('so-text').value.trim();
+      if(!text){
+        showToast('Write a short note first — specific compliments land best!');
+        return;
+      }
+      state.shoutouts.unshift({
+        id: Date.now(),
+        to,
+        from: 'Jonas L.',
+        tag: selectedTag,
+        text,
+        time: 'Just now'
+      });
+      saveState(); render();
+      showToast(`Shoutout sent to ${to}!`);
+    };
+  }
+
+  // Card
+  const btnBio = document.getElementById('btn-edit-bio');
+  if(btnBio){
+    btnBio.onclick = () => {
+      openModal(`
+        <div class="label">Edit belonging profile</div>
+        <div class="t1" style="font-size:17px">Why do you play?</div>
+        <textarea id="bio-input" rows="3">${state.myBio}</textarea>
+        <button class="btn" id="save-bio">Save</button>
+      `);
+      document.getElementById('save-bio').onclick = () => {
+        const v = document.getElementById('bio-input').value.trim();
+        if(v){ state.myBio = v; saveState(); closeModal(); render(); showToast('Profile updated!'); }
+      };
+    };
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    state.tab = b.dataset.tab;
+    saveState();
+    render();
+  });
+});
+
+document.getElementById('reset-demo').addEventListener('click', () => {
+  state = structuredClone(DEFAULT_STATE);
+  saveState();
+  render();
+  showToast('Demo state reset.');
+});
+
+render();
+</script>
+</body>
+</html>
