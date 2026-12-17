@@ -8,16 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EDF2EE;
+  --bg:#F7F7F8;
   --surface:#FFFFFF;
-  --screen:#F5F7F6;
-  --ink:#0E1A14;
-  --muted:#52635A;
-  --faint:#6B7B72;
-  --line:#DDE5E0;
+  --screen:#F7F7F8;
+  --ink:#111413;
+  --muted:#5F6663;
+  --faint:#7C8380;
+  --line:#E6E8E7;
   --brand:#0B7D4B;
   --brand-ink:#075C37;
-  --brand-soft:#E6F4EC;
+  --brand-soft:#EBF5F0;
   --gold:#E6BE45;
   --gold-deep:#B48A1C;
   --gold-ink:#3A2C05;
@@ -26,7 +26,7 @@
   --pitch-line:rgba(255,255,255,.55);
   --warm:#FFF3E6;
   --warm-ink:#8A450A;
-  --radius:16px;
+  --radius:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
@@ -154,14 +154,14 @@ body{
 .avatar.warm{background:var(--warm);color:var(--warm-ink)}
 .panel{
   background:var(--surface);
-  border-radius:var(--radius);
-  padding:14px;
-  border:1px solid rgba(14,26,20,.05);
-  box-shadow:0 1px 2px rgba(14,26,20,.04);
+  border-radius:12px;
+  padding:16px;
+  border:0;
+  box-shadow:none;
 }
 .label{
-  font-size:11px;font-weight:800;color:var(--muted);
-  letter-spacing:.06em;text-transform:uppercase;
+  font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:normal;text-transform:none;
 }
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
@@ -187,7 +187,11 @@ body{
 .btn:hover{background:var(--brand-ink)}
 .btn:active{transform:scale(.99)}
 .btn.ghost{background:var(--brand-soft);color:var(--brand-ink)}
-.btn.ghost:hover{background:#D5ECDF}
+.btn.ghost:hover{background:#DCEEE4}
+.btn.dark{background:var(--ink);color:#FFFFFF}
+.btn.dark:hover{background:#232826}
+.btn.link{background:none;color:var(--brand);padding:0;width:auto;font-size:13px;font-weight:650;border-radius:0}
+.btn.link:hover{background:none;text-decoration:underline}
 .btn.subtle{background:var(--screen);color:var(--ink);border:1px solid var(--line)}
 .btn.sm{width:auto;padding:7px 11px;font-size:12px;border-radius:999px}
 .btn svg{width:16px;height:16px}
@@ -207,18 +211,18 @@ body{
 .chip.brand{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand-soft)}
 .chip.gold{background:var(--gold-soft);color:var(--gold-ink);border-color:#F0DC9A}
 
-/* Countdown (calm, no ticking seconds) */
+/* Countdown (clean light surface, time dominates) */
 .countdown{
-  background:var(--ink);
-  color:#FFFFFF;
-  border-radius:18px;
-  padding:15px 16px;
+  background:#FFFFFF;
+  color:var(--ink);
+  border-radius:12px;
+  padding:16px;
 }
 .cd-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cd-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.cd-badge{font-size:11px;font-weight:700;background:rgba(230,190,69,.2);color:var(--gold);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.cd-main{margin-top:8px;font-size:22px;font-weight:800;color:var(--gold);letter-spacing:-.015em}
-.cd-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.88);font-weight:600}
+.cd-label{font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--muted)}
+.cd-badge{font-size:12px;font-weight:600;background:transparent;color:var(--brand-ink);padding:0;border-radius:0;white-space:nowrap}
+.cd-main{margin-top:6px;font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cd-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);font-weight:500}
 .cd-meta svg{width:14px;height:14px;flex:none}
 
 /* Pitch */
@@ -303,18 +307,18 @@ body{
 
 /* Chat & Shoutout items */
 .quote-card{
-  background:#FFFFFF;border-radius:14px;padding:12px 13px;
-  border:1px solid var(--line);border-left:4px solid var(--brand);
+  background:transparent;border-radius:0;padding:14px 0;
+  border:0;border-bottom:1px solid var(--line);
 }
-.quote-card .q-text{font-size:13.5px;line-height:1.4;color:var(--ink);font-weight:500}
+.quote-card .q-text{font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:500}
 .quote-card .q-meta{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
-  margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600;
+  margin-top:6px;font-size:12px;color:var(--muted);font-weight:500;
 }
 .tag-pill{
-  font-size:10.5px;font-weight:750;
-  background:var(--brand-soft);color:var(--brand-ink);
-  padding:2px 8px;border-radius:999px;
+  font-size:12px;font-weight:500;
+  background:none;color:var(--muted);
+  padding:0;border-radius:0;
 }
 
 .thread-item{
@@ -387,21 +391,21 @@ textarea:focus, input[type="text"]:focus, select:focus{border-color:var(--brand)
   clip-path:polygon(14% 2%,32% 6%,68% 6%,86% 2%,100% 10%,100% 76%,50% 100%,0 76%,0 10%);
 }
 .guide-card{
-  background:#FFFFFF;border-radius:20px;padding:22px 24px;
-  border:1px solid var(--line);box-shadow:0 4px 18px rgba(14,26,20,.05);
+  background:none;border-radius:0;padding:0 0 20px;
+  border:0;border-bottom:1px solid var(--line);box-shadow:none;
 }
-.guide-card h2{font-size:20px;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
-.guide-card p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.guide-card h2{font-size:19px;font-weight:750;letter-spacing:-.015em;margin-bottom:6px}
+.guide-card p{font-size:14px;line-height:1.55;color:var(--muted)}
 .sci-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--brand-ink);background:var(--brand-soft);
-  padding:4px 10px;border-radius:999px;margin-bottom:10px;
+  display:block;
+  font-size:12.5px;font-weight:600;letter-spacing:normal;text-transform:none;
+  color:var(--brand-ink);background:none;
+  padding:0;border-radius:0;margin-bottom:6px;
 }
 .sci-list{list-style:none;display:grid;gap:10px;margin-top:12px}
 .sci-list li{
-  background:var(--screen);border-radius:12px;padding:11px 13px;
-  font-size:13.5px;line-height:1.45;border-left:3px solid var(--brand);
+  background:none;border-radius:0;padding:0;
+  font-size:13.5px;line-height:1.5;border:0;color:var(--muted);
 }
 .sci-list li b{color:var(--ink)}
 .try-list{display:grid;gap:8px;margin-top:10px}
@@ -806,7 +810,6 @@ function renderHome(){
       <div class="panel">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
           <span class="label">Warm welcome</span>
-          <span class="tag-pill">New teammate</span>
         </div>
         <div class="row">
           <div class="avatar gold">${esc(cbPlayer.initials)}</div>
@@ -886,10 +889,10 @@ function renderHome(){
       <div class="t1">15 min coffee &amp; chat after the whistle</div>
       <div class="t2" style="margin-top:4px">Going: ${esc(stayingList.join(', '))}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-        <button class="btn ${state.thirdHalfGoing ? '' : 'subtle'}" id="btn-th-yes">
+        <button class="btn ${state.thirdHalfGoing ? 'dark' : 'subtle'}" id="btn-th-yes">
           ${state.thirdHalfGoing ? '✓ I’m staying' : 'Count me in'}
         </button>
-        <button class="btn ${!state.thirdHalfGoing ? '' : 'subtle'}" id="btn-th-no">
+        <button class="btn ${!state.thirdHalfGoing ? 'dark' : 'subtle'}" id="btn-th-no">
           Maybe next time
         </button>
       </div>
@@ -898,10 +901,10 @@ function renderHome(){
     <div class="panel">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <span class="label">Thursday’s match chat</span>
-        <button class="btn sm ghost" id="go-chat">Open thread</button>
+        <button class="btn link" id="go-chat">Open thread</button>
       </div>
       <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.4"><b>${esc(topPost.author)}:</b> “${esc(topPost.text)}”</div>
-      <div class="t2" style="margin-top:5px">${topPost.replies.length} ${topPost.replies.length === 1 ? 'reply' : 'replies'} · No like counts</div>
+      <div class="t2" style="margin-top:5px">${topPost.replies.length} ${topPost.replies.length === 1 ? 'reply' : 'replies'}</div>
     </div>
   `;
 }
@@ -1124,7 +1127,7 @@ function renderChat(){
     <div class="apphead">
       <div>
         <h1>Squad chat</h1>
-        <div class="sub">Match talk &amp; shoutouts · No likes, no MVP</div>
+        <div class="sub">Match talk &amp; shoutouts</div>
       </div>
     </div>
     <div class="seg">
