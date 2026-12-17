@@ -589,6 +589,9 @@ const DEFAULT_STATE = {
   tab: 'home',
   teamMode: 'match',
   chatMode: 'thread', // 'thread' | 'shoutouts'
+  scoutDetailId: null, // sub-view for a scouted player
+  scoutFiltersOpen: false,
+  cardNotesOpen: false, // sub-view for all teammate notes on My Card
   // Single source of truth for the 7th (CB) spot
   cbSlot: { status: 'confirmed', playerId: 'henrik' }, // 'confirmed' | 'pending' | 'open'
   welcomeNotes: {}, // keyed by playerId
@@ -1012,6 +1015,44 @@ function renderTeam(){
 }
 
 function renderScout(){
+  // Sub-view: full scout player profile
+  if(state.scoutDetailId){
+    const p = SCOUT_PLAYERS.find(x => x.id === state.scoutDetailId);
+    if(p){
+      const isConfirmed = state.cbSlot.status === 'confirmed' && state.cbSlot.playerId === p.id;
+      const isPending = state.cbSlot.status === 'pending' && state.cbSlot.playerId === p.id;
+      const invited = state.invitedScoutIds.includes(p.id);
+      const btnLabel = isConfirmed ? '✓ On squad for Thursday' : isPending ? 'Invite pending…' : invited ? '✓ Invite sent' : `Invite ${p.name.split(' ')[0]} to play`;
+      const btnClass = (isConfirmed || isPending || invited) ? 'ghost' : '';
+      return `
+        <div><button class="btn link" id="scout-back" type="button">← Back to Scouting</button></div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+          <div class="row">
+            <div class="avatar" style="width:48px;height:48px;font-size:16px">${esc(p.initials)}</div>
+            <div class="grow">
+              <div class="t1" style="font-size:18px">${esc(p.name)}</div>
+              <div class="t2">${esc(p.pos)} · ${p.distKm.toFixed(1)} km away</div>
+            </div>
+          </div>
+          <div>
+            <div class="label" style="margin-bottom:4px">Availability</div>
+            <div class="t1" style="font-weight:500">${esc(p.avail)}</div>
+          </div>
+          <div>
+            <div class="label" style="margin-bottom:4px">About</div>
+            <div class="t1" style="font-weight:500;line-height:1.45">${esc(p.bio)}</div>
+            <div class="t2" style="margin-top:6px"><b>Usually brings:</b> ${esc(p.brings || 'A smile')}</div>
+          </div>
+          <div>
+            <div class="label" style="margin-bottom:4px">Note from a past teammate</div>
+            <div class="t1" style="font-weight:500;font-style:italic;line-height:1.45">${esc(p.note)}</div>
+          </div>
+          <button class="btn ${btnClass}" data-invite="${esc(p.id)}">${esc(btnLabel)}</button>
+        </div>
+      `;
+    }
+  }
+
   // Filter then sort genuinely by Thursday availability (desc) and distance (asc)
   const filtered = SCOUT_PLAYERS
     .filter(p => {
@@ -1024,113 +1065,111 @@ function renderScout(){
       return a.distKm - b.distKm;
     });
 
+  const activeFilters = (state.scoutFilterPos !== 'ALL' ? 1 : 0) + (state.scoutOnlyThu ? 1 : 0);
+
   return `
     <div class="apphead">
       <div>
         <h1>Scouting</h1>
-        <div class="sub">Sorted by availability, then distance</div>
+        <div class="sub">${filtered.length} nearby · availability, then distance</div>
       </div>
-    </div>
-
-    <div class="chips">
-      ${['ALL','CB','CM','ST','GK'].map(pos => `
-        <button class="chip ${state.scoutFilterPos === pos ? 'on' : ''}" data-pos="${pos}">${pos === 'ALL' ? 'All positions' : pos}</button>
-      `).join('')}
-      <button class="chip ${state.scoutOnlyThu ? 'brand' : ''}" id="toggle-thu">
-        ${state.scoutOnlyThu ? '✓ Free Thu 19:00' : 'Any day'}
+      <button class="btn sm subtle" id="toggle-scout-filters" type="button">
+        Filters${activeFilters ? ` (${activeFilters})` : ''}
       </button>
     </div>
 
-    <div class="label">${filtered.length} players nearby · closest first</div>
+    ${state.scoutFiltersOpen ? `
+      <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+        <div class="chips">
+          ${['ALL','CB','CM','ST','GK'].map(pos => `
+            <button class="chip ${state.scoutFilterPos === pos ? 'on' : ''}" data-pos="${pos}">${pos === 'ALL' ? 'All positions' : pos}</button>
+          `).join('')}
+        </div>
+        <div>
+          <button class="chip ${state.scoutOnlyThu ? 'brand' : ''}" id="toggle-thu">
+            ${state.scoutOnlyThu ? '✓ Free Thu 19:00' : 'Any day'}
+          </button>
+        </div>
+      </div>
+    ` : ''}
 
-    ${filtered.map(p => {
-      const isConfirmed = state.cbSlot.status === 'confirmed' && state.cbSlot.playerId === p.id;
-      const isPending = state.cbSlot.status === 'pending' && state.cbSlot.playerId === p.id;
-      const invited = state.invitedScoutIds.includes(p.id);
-      const btnLabel = isConfirmed ? '✓ On squad' : isPending ? 'Pending…' : invited ? '✓ Invited' : 'Invite';
-      const btnClass = (isConfirmed || isPending || invited) ? 'ghost' : '';
-      return `
-        <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-          <div class="row">
-            <div class="avatar">${esc(p.initials)}</div>
-            <div class="grow">
-              <div class="t1">${esc(p.name)} <span style="font-weight:600;color:var(--brand);font-size:12.5px">· ${esc(p.pos)}</span></div>
-              <div class="t2">${p.distKm.toFixed(1)} km · Free: ${esc(p.avail)}</div>
+    <div class="panel" style="padding:4px 16px">
+      ${filtered.map((p, idx) => {
+        const isConfirmed = state.cbSlot.status === 'confirmed' && state.cbSlot.playerId === p.id;
+        const isPending = state.cbSlot.status === 'pending' && state.cbSlot.playerId === p.id;
+        const invited = state.invitedScoutIds.includes(p.id);
+        const btnLabel = isConfirmed ? '✓ On squad' : isPending ? 'Pending' : invited ? '✓ Invited' : 'Invite';
+        const btnClass = (isConfirmed || isPending || invited) ? 'subtle' : '';
+        return `
+          <div class="row" style="padding:12px 0;${idx < filtered.length - 1 ? 'border-bottom:1px solid var(--line)' : ''}">
+            <div class="row grow" style="cursor:pointer" data-scout-open="${esc(p.id)}">
+              <div class="avatar">${esc(p.initials)}</div>
+              <div class="grow">
+                <div class="t1">${esc(p.name)} <span style="font-weight:500;color:var(--muted);font-size:12.5px">· ${esc(p.pos)}</span></div>
+                <div class="t2">${p.distKm.toFixed(1)} km · ${esc(p.avail)}</div>
+              </div>
             </div>
             <button class="btn sm ${btnClass}" data-invite="${esc(p.id)}">${btnLabel}</button>
           </div>
-          <div class="t2" style="color:var(--ink)">${esc(p.bio)}</div>
-          <div style="font-size:12px;color:var(--brand-ink);background:var(--brand-soft);padding:6px 9px;border-radius:9px">
-            Past teammate note: ${esc(p.note)}
-          </div>
-        </div>
-      `;
-    }).join('')}
+        `;
+      }).join('')}
+    </div>
 
-    <button class="btn ${state.openToJoinSelf ? '' : 'ghost'}" id="btn-self-open">
+    <div style="font-size:12px;color:var(--faint);text-align:center">Tap any player to read their bio and teammate note.</div>
+
+    <button class="btn ${state.openToJoinSelf ? 'dark' : 'subtle'}" id="btn-self-open">
       ${state.openToJoinSelf ? '✓ Listed as Open to join nearby' : 'Mark myself open to join nearby teams'}
     </button>
   `;
 }
 
 function renderChat(){
-  const recipients = CORE_SQUAD.filter(p => p.id !== 'jonas');
-  const cbPlayer = state.cbSlot.status === 'confirmed' ? getPlayerById(state.cbSlot.playerId) : null;
-  if(cbPlayer && !recipients.some(r => r.id === cbPlayer.id)) recipients.push(cbPlayer);
-
   const threadHtml = `
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-      <div class="label">Thursday’s match thread</div>
-      <textarea id="post-text" rows="2" placeholder="Say something about the game…"></textarea>
-      <button class="btn" id="btn-post">Post to squad</button>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="label">Thursday’s match</span>
+      <button class="btn sm" id="btn-open-post" type="button">+ New post</button>
     </div>
 
-    ${state.thread.map(post => `
-      <div class="thread-item">
-        <div class="thread-head">
-          <b>${esc(post.author)}</b>
-          <span>${esc(post.time)}</span>
-        </div>
-        <div class="thread-body">${esc(post.text)}</div>
-        ${post.replies.length ? `
-          <div class="reply-list">
-            ${post.replies.map(r => `<div class="reply-item"><b>${esc(r.author)}:</b> ${esc(r.text)}</div>`).join('')}
+    <div class="panel" style="padding:4px 16px">
+      ${state.thread.map((post, idx) => `
+        <div style="padding:12px 0;${idx < state.thread.length - 1 ? 'border-bottom:1px solid var(--line)' : ''};display:flex;flex-direction:column;gap:5px">
+          <div class="thread-head">
+            <b>${esc(post.author)}</b>
+            <span>${esc(post.time)}</span>
           </div>
-        ` : ''}
-        <button class="reply-link" data-reply-id="${post.id}">Reply</button>
-      </div>
-    `).join('')}
+          <div class="thread-body">${esc(post.text)}</div>
+          ${post.replies.length ? `
+            <div class="reply-list">
+              ${post.replies.map(r => `<div class="reply-item"><b>${esc(r.author)}:</b> ${esc(r.text)}</div>`).join('')}
+            </div>
+          ` : ''}
+          <button class="reply-link" data-reply-id="${post.id}">Reply</button>
+        </div>
+      `).join('')}
+    </div>
   `;
 
   const shoutoutsHtml = `
-    <div class="panel" style="display:flex;flex-direction:column;gap:9px">
-      <div class="label">Send a post-match shoutout</div>
-      <div class="t2" style="color:var(--brand-ink);background:var(--brand-soft);padding:7px 9px;border-radius:9px">
-        This week’s quiet prompt: write a quick note to <b>${esc(state.suggestedShoutoutTo)}</b> so nobody gets left out. (You can pick anyone.)
-      </div>
-      <select id="so-to">
-        ${recipients.map(t => `<option value="${esc(t.name)}" ${t.name === state.suggestedShoutoutTo ? 'selected' : ''}>${esc(t.name)} (${esc(t.pos)})</option>`).join('')}
-      </select>
-      <textarea id="so-text" rows="2" placeholder="Write one specific thing you appreciated…"></textarea>
-      <div class="label" style="font-size:10px">Optional tag</div>
-      <div class="chips" id="so-tags">
-        ${['Warm welcome','Good energy','Always passes'].map(tag => `
-          <button type="button" class="chip" data-sotag="${esc(tag)}">${esc(tag)}</button>
-        `).join('')}
-      </div>
-      <button class="btn" id="btn-send-so">Send shoutout</button>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="label">Team appreciation wall</span>
+      <button class="btn sm" id="btn-open-so" type="button">+ Send shoutout</button>
     </div>
 
-    <div class="label">Team appreciation wall</div>
-    ${state.shoutouts.map(s => `
-      <div class="quote-card">
-        <div class="q-text">“${esc(s.text)}”</div>
-        <div class="q-meta">
-          <span><b>${esc(s.from)}</b> → <b>${esc(s.to)}</b></span>
-          ${s.tag ? `<span class="tag-pill">${esc(s.tag)}</span>` : `<span>${esc(s.time)}</span>`}
+    <div class="t2" style="padding:0 2px">
+      This week’s quiet prompt: write a quick note to <b>${esc(state.suggestedShoutoutTo)}</b> so nobody gets left out.
+    </div>
+
+    <div class="panel" style="padding:2px 16px">
+      ${state.shoutouts.map((s, idx) => `
+        <div class="quote-card" style="${idx === state.shoutouts.length - 1 ? 'border-bottom:0' : ''}">
+          <div class="q-text">“${esc(s.text)}”</div>
+          <div class="q-meta">
+            <span><b>${esc(s.from)}</b> → <b>${esc(s.to)}</b></span>
+            <span>${esc(s.tag || s.time)}</span>
+          </div>
         </div>
-      </div>
-    `).join('')}
+      `).join('')}
+    </div>
   `;
 
   return `
@@ -1150,6 +1189,31 @@ function renderChat(){
 
 function renderCard(){
   const myNotes = state.shoutouts.filter(s => s.to === 'Jonas L.');
+
+  // Sub-view: all teammate notes
+  if(state.cardNotesOpen){
+    return `
+      <div><button class="btn link" id="card-notes-back" type="button">← Back to My Card</button></div>
+      <div class="apphead">
+        <div>
+          <h1>Words from teammates</h1>
+          <div class="sub">Notes saved from past matches</div>
+        </div>
+      </div>
+      <div class="panel" style="padding:2px 16px">
+        ${myNotes.map((n, idx) => `
+          <div class="quote-card" style="${idx === myNotes.length - 1 ? 'border-bottom:0' : ''}">
+            <div class="q-text">“${esc(n.text)}”</div>
+            <div class="q-meta">
+              <span>From <b>${esc(n.from)}</b></span>
+              <span>${esc(n.time)}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
   return `
     <div class="apphead">
       <div>
@@ -1180,21 +1244,18 @@ function renderCard(){
     <div class="panel">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <span class="label">Why I play</span>
-        <button class="btn sm ghost" id="btn-edit-bio">Edit</button>
+        <button class="btn link" id="btn-edit-bio" type="button">Edit</button>
       </div>
       <div class="t1" style="font-weight:500;font-size:13.5px;line-height:1.45">${esc(state.myBio)}</div>
     </div>
 
-    <div class="label">Words from teammates</div>
-    ${myNotes.map(n => `
-      <div class="quote-card">
-        <div class="q-text">“${esc(n.text)}”</div>
-        <div class="q-meta">
-          <span>From <b>${esc(n.from)}</b></span>
-          <span>${esc(n.time)}</span>
-        </div>
+    <div class="panel row" id="open-card-notes" style="cursor:pointer">
+      <div class="grow">
+        <div class="t1">Words from teammates</div>
+        <div class="t2">${myNotes.length ? `“${esc(myNotes[0].text.slice(0, 56))}…”` : 'No notes yet'}</div>
       </div>
-    `).join('')}
+      <span style="color:var(--faint);font-weight:700;font-size:16px">→</span>
+    </div>
 
     <div class="mobile-footer-links">
       <a class="btn subtle" style="text-decoration:none;font-size:12.5px" href="../">Landing page</a>
@@ -1342,6 +1403,13 @@ function bindEvents(){
   }
 
   // Scout
+  const scoutBack = document.getElementById('scout-back');
+  if(scoutBack) scoutBack.onclick = () => { state.scoutDetailId = null; saveState(); render(); };
+  document.querySelectorAll('[data-scout-open]').forEach(el => {
+    el.onclick = () => { state.scoutDetailId = el.dataset.scoutOpen; saveState(); render(); };
+  });
+  const toggleFilters = document.getElementById('toggle-scout-filters');
+  if(toggleFilters) toggleFilters.onclick = () => { state.scoutFiltersOpen = !state.scoutFiltersOpen; saveState(); render(); };
   document.querySelectorAll('[data-pos]').forEach(b => {
     b.onclick = () => { state.scoutFilterPos = b.dataset.pos; saveState(); render(); };
   });
@@ -1384,14 +1452,26 @@ function bindEvents(){
   document.querySelectorAll('[data-cmode]').forEach(b => {
     b.onclick = () => { state.chatMode = b.dataset.cmode; saveState(); render(); };
   });
-  const btnPost = document.getElementById('btn-post');
-  if(btnPost){
-    btnPost.onclick = () => {
-      const val = document.getElementById('post-text').value.trim();
-      if(!val) return;
-      state.thread.unshift({ id: Date.now(), author: 'Jonas L.', time: 'Just now', text: val, replies: [] });
-      saveState(); render();
-      showToast('Posted to squad thread.');
+  const btnOpenPost = document.getElementById('btn-open-post');
+  if(btnOpenPost){
+    btnOpenPost.onclick = () => {
+      openModal(`
+        <div class="label">Thursday’s match</div>
+        <div class="t1" style="font-size:17px">New post</div>
+        <textarea id="post-text" rows="3" placeholder="Say something about the game…"></textarea>
+        <div class="modal-actions">
+          <button class="btn subtle" id="cancel-post" type="button">Cancel</button>
+          <button class="btn" id="btn-post" type="button">Post to squad</button>
+        </div>
+      `);
+      document.getElementById('cancel-post').onclick = closeModal;
+      document.getElementById('btn-post').onclick = () => {
+        const val = document.getElementById('post-text').value.trim();
+        if(!val) return;
+        state.thread.unshift({ id: Date.now(), author: 'Jonas L.', time: 'Just now', text: val, replies: [] });
+        saveState(); closeModal(); render();
+        showToast('Posted to squad thread.');
+      };
     };
   }
   document.querySelectorAll('[data-reply-id]').forEach(b => {
@@ -1419,48 +1499,64 @@ function bindEvents(){
     };
   });
 
-  // Shoutouts (optional toggleable tag)
-  let selectedTag = '';
-  document.querySelectorAll('[data-sotag]').forEach(b => {
-    b.onclick = () => {
-      const tag = b.dataset.sotag;
-      if(selectedTag === tag){
-        selectedTag = '';
-        b.classList.remove('on');
-      } else {
-        document.querySelectorAll('[data-sotag]').forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        selectedTag = tag;
-      }
-    };
-  });
-  const btnSendSo = document.getElementById('btn-send-so');
-  if(btnSendSo){
-    btnSendSo.onclick = () => {
-      const to = document.getElementById('so-to').value;
-      const text = document.getElementById('so-text').value.trim();
-      if(!text){
-        showToast('Write a short note first.');
-        return;
-      }
-      state.shoutouts.unshift({
-        id: Date.now(),
-        to,
-        from: 'Jonas L.',
-        tag: selectedTag,
-        text,
-        time: 'Just now'
+  // Shoutouts modal (optional toggleable tag)
+  const btnOpenSo = document.getElementById('btn-open-so');
+  if(btnOpenSo){
+    btnOpenSo.onclick = () => {
+      const recipients = CORE_SQUAD.filter(p => p.id !== 'jonas');
+      const cbPlayer = state.cbSlot.status === 'confirmed' ? getPlayerById(state.cbSlot.playerId) : null;
+      if(cbPlayer && !recipients.some(r => r.id === cbPlayer.id)) recipients.push(cbPlayer);
+      openModal(`
+        <div class="label">Post-match shoutout</div>
+        <div class="t1" style="font-size:17px">Thank a teammate</div>
+        <div class="t2">This week’s quiet prompt: write a quick note to <b>${esc(state.suggestedShoutoutTo)}</b>. (You can pick anyone.)</div>
+        <select id="so-to">
+          ${recipients.map(t => `<option value="${esc(t.name)}" ${t.name === state.suggestedShoutoutTo ? 'selected' : ''}>${esc(t.name)} (${esc(t.pos)})</option>`).join('')}
+        </select>
+        <textarea id="so-text" rows="3" placeholder="Write one specific thing you appreciated…"></textarea>
+        <div class="label" style="font-size:12px">Optional tag</div>
+        <div class="chips" id="so-tags">
+          ${['Warm welcome','Good energy','Always passes'].map(tag => `
+            <button type="button" class="chip" data-sotag="${esc(tag)}">${esc(tag)}</button>
+          `).join('')}
+        </div>
+        <div class="modal-actions">
+          <button class="btn subtle" id="cancel-so" type="button">Cancel</button>
+          <button class="btn" id="btn-send-so" type="button">Send shoutout</button>
+        </div>
+      `);
+      let selectedTag = '';
+      document.querySelectorAll('[data-sotag]').forEach(b => {
+        b.onclick = () => {
+          const tag = b.dataset.sotag;
+          if(selectedTag === tag){ selectedTag = ''; b.classList.remove('on'); }
+          else {
+            document.querySelectorAll('[data-sotag]').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+            selectedTag = tag;
+          }
+        };
       });
-      // Rotate next quiet suggestion
-      const rotation = ['Erik','Ida','Sofie','Amir','Mats'];
-      const nextIdx = (rotation.indexOf(state.suggestedShoutoutTo) + 1) % rotation.length;
-      state.suggestedShoutoutTo = rotation[nextIdx];
-      saveState(); render();
-      showToast(`Shoutout sent to ${to}!`);
+      document.getElementById('cancel-so').onclick = closeModal;
+      document.getElementById('btn-send-so').onclick = () => {
+        const to = document.getElementById('so-to').value;
+        const text = document.getElementById('so-text').value.trim();
+        if(!text){ showToast('Write a short note first.'); return; }
+        state.shoutouts.unshift({ id: Date.now(), to, from: 'Jonas L.', tag: selectedTag, text, time: 'Just now' });
+        const rotation = ['Erik','Ida','Sofie','Amir','Mats'];
+        const nextIdx = (rotation.indexOf(state.suggestedShoutoutTo) + 1) % rotation.length;
+        state.suggestedShoutoutTo = rotation[nextIdx];
+        saveState(); closeModal(); render();
+        showToast(`Shoutout sent to ${to}!`);
+      };
     };
   }
 
   // Card
+  const openNotes = document.getElementById('open-card-notes');
+  if(openNotes) openNotes.onclick = () => { state.cardNotesOpen = true; saveState(); render(); };
+  const notesBack = document.getElementById('card-notes-back');
+  if(notesBack) notesBack.onclick = () => { state.cardNotesOpen = false; saveState(); render(); };
   const btnBio = document.getElementById('btn-edit-bio');
   if(btnBio){
     btnBio.onclick = () => {
@@ -1495,6 +1591,8 @@ function resetDemo(){
 document.querySelectorAll('.tab-btn').forEach(b => {
   b.addEventListener('click', () => {
     state.tab = b.dataset.tab;
+    state.scoutDetailId = null;
+    state.cardNotesOpen = false;
     saveState();
     render();
   });
